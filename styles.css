@@ -1,38 +1,56 @@
 
 body {
-  font-family: Arial, sans-serif;
-  color: #222;
-  margin: 0;
-  padding: 20px;
-  background: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 20px;
+    color: #333;
+    background: #fff;
 }
 
-main {
-  max-width: 1000px;
-  margin: auto;
+.publications-container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
 }
 
 h2 {
-  color: #005eb8;
-  border-bottom: 2px solid #512d6d;
-  padding-bottom: 12px;
+    color: #512d6d;
+    margin-bottom: 10px;
 }
 
-.publication {
-  padding: 14px 0;
-  border-bottom: 1px solid #ddd;
+p {
+    margin-bottom: 25px;
+    color: #555;
 }
 
-.citation {
-  margin-bottom: 7px;
-  line-height: 1.5;
+.publication-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 14px 0;
+    border-bottom: 1px solid #ddd;
 }
 
-.date {
-  color: #666;
-  font-size: 14px;
+.publication-title {
+    flex: 1;
+    line-height: 1.5;
 }
 
-.error {
-  color: #b00020;
+.publication-date {
+    white-space: nowrap;
+    color: #666;
+    font-size: 14px;
+}
+
+.error-message {
+    color: #b00020;
+    padding: 15px 0;
+}
+
+@media (max-width: 600px) {
+    .publication-row {
+        flex-direction: column;
+        gap: 5px;
+    }
 }
