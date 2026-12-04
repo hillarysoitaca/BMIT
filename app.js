@@ -1,6 +1,6 @@
 
 const API_URL =
-  "https://user.lightsource.ca/api/v1/publications/vespers/";
+  "https://user.lightsource.ca/api/v1/publications/vespers/?format=json";
 
 async function loadPublications() {
   const container = document.getElementById("publications");
