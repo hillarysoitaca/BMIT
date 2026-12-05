@@ -18,29 +18,37 @@ body {
     margin: 0 auto;
 }
 
-.page-header {
-    margin-bottom: 25px;
-}
-
-.page-header h2 {
+h2 {
     margin: 0 0 10px;
     color: #512d6d;
     font-size: 25px;
     font-weight: 600;
 }
 
-.page-header p {
-    margin: 0;
+.description {
+    margin: 0 0 25px;
     color: #555555;
     line-height: 1.6;
+}
+
+.status {
+    padding: 12px 0;
+    color: #666666;
+}
+
+.status.error {
+    color: #b00020;
+}
+
+.status.success {
+    color: #237a45;
 }
 
 .publication-row {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 110px;
     gap: 20px;
-    align-items: start;
-    padding: 16px 0;
+    padding: 15px 0;
     border-bottom: 1px solid #e5e5e5;
 }
 
@@ -50,25 +58,10 @@ body {
 }
 
 .publication-date {
+    color: #666666;
     text-align: right;
-    color: #555555;
     white-space: nowrap;
     font-size: 14px;
-}
-
-.loading {
-    color: #666666;
-    padding: 15px 0;
-}
-
-.error-message {
-    padding: 15px 0;
-    color: #b00020;
-}
-
-.empty-message {
-    padding: 15px 0;
-    color: #666666;
 }
 
 footer {
