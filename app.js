@@ -1,110 +1,63 @@
 
-const API_URL = "https://cls-publications-proxy.hillarysoitta.workers.dev/";
+const API_URL =
+    "https://cls-publications-proxy.hillarysoitta.workers.dev/";
 
-const statusElement = document.getElementById("status");
-const publicationsElement = document.getElementById("publications");
-
-function cleanText(value) {
-    if (value === null || value === undefined) return "";
-
-    const parser = new DOMParser();
-
-    return parser
-        .parseFromString(String(value), "text/html")
-        .body.textContent
-        .replace(/\s+/g, " ")
-        .trim();
-}
-
-function formatDate(value) {
-    if (!value) return "";
-
-    const date = new Date(value);
-
-    if (Number.isNaN(date.getTime())) {
-        return cleanText(value);
-    }
-
-    return new Intl.DateTimeFormat("en-CA", {
-        year: "numeric",
-        month: "short",
-        day: "numeric",
-        timeZone: "UTC"
-    }).format(date);
-}
+const status = document.getElementById("status");
+const container = document.getElementById("publications");
 
 async function loadPublications() {
     try {
-        statusElement.textContent = "Loading publications...";
-        statusElement.className = "status";
-        publicationsElement.replaceChildren();
+        status.textContent = "Loading publications...";
 
         const response = await fetch(API_URL, {
-            method: "GET",
-            headers: {
-                "Accept": "application/json"
-            },
             cache: "no-store"
         });
 
         if (!response.ok) {
-            throw new Error(`HTTP error: ${response.status}`);
+            throw new Error(`HTTP ${response.status}`);
         }
 
-        const data = await response.json();
+        const publications = await response.json();
 
-        console.log("VESPERS API response:", data);
-
-        // The actual API response is an array of objects
-        // containing "cite" and "date".
-        if (!Array.isArray(data)) {
-            throw new Error("The API did not return a publication array.");
+        if (!Array.isArray(publications)) {
+            throw new Error("Invalid publication data.");
         }
 
-        if (data.length === 0) {
-            statusElement.textContent = "No publications found.";
-            return;
-        }
+        container.replaceChildren();
 
-        const fragment = document.createDocumentFragment();
-
-        data.forEach(publication => {
+        publications.forEach(publication => {
             const row = document.createElement("div");
             row.className = "publication-row";
 
-            const title = document.createElement("div");
-            title.className = "publication-title";
+            const citation = document.createElement("div");
+            citation.className = "publication-title";
+
+            // The API uses "cite", NOT "title".
+            citation.innerHTML = publication.cite || "Citation unavailable";
 
             const date = document.createElement("div");
             date.className = "publication-date";
 
-            title.textContent =
-                cleanText(publication.cite) ||
-                cleanText(publication.title) ||
-                "Untitled publication";
+            date.textContent = publication.date || "";
 
-            date.textContent = formatDate(publication.date);
-
-            row.appendChild(title);
+            row.appendChild(citation);
             row.appendChild(date);
 
-            fragment.appendChild(row);
+            container.appendChild(row);
         });
 
-        publicationsElement.appendChild(fragment);
+        status.textContent =
+            `${publications.length} publications loaded.`;
 
-        statusElement.textContent =
-            `${data.length} publications loaded.`;
-
-        statusElement.className = "status success";
+        status.className = "status success";
 
     } catch (error) {
-        console.error("VESPERS publications error:", error);
+        console.error(error);
 
-        statusElement.textContent =
-            `Unable to load publications: ${error.message}`;
+        status.textContent =
+            "Unable to load publications: " + error.message;
 
-        statusElement.className = "status error";
+        status.className = "status error";
     }
 }
 
