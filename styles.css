@@ -8,6 +8,7 @@
 :root {
     --cls-heading-font: 'Oswald', sans-serif;
     --cls-body-font: 'Montserrat', sans-serif;
+
     --cls-heading-size: 1.3em;
     --cls-body-size: 1.05em;
 
@@ -29,8 +30,9 @@ body {
     padding: 30px 20px;
     background: #ffffff;
     color: #333333;
-    font-family: var(--cls-body-font);
-    font-size: var(--cls-body-size);
+
+    font-family: var(--cls-body-font) !important;
+    font-size: 16px !important;
     font-weight: 400;
     line-height: 1.6;
 }
@@ -44,9 +46,13 @@ body {
    HEADINGS
 ========================================= */
 
-h1, h2, h3, h4, h5, h6 {
-    font-family: var(--cls-heading-font);
-    font-size: var(--cls-heading-size);
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--cls-heading-font) !important;
     font-weight: 500;
 }
 
@@ -66,8 +72,8 @@ h1, h2, h3, h4, h5, h6 {
     background: var(--cls-navy);
     border-radius: 8px;
 
-    font-family: var(--cls-heading-font);
-    font-size: var(--cls-heading-size);
+    font-family: var(--cls-heading-font) !important;
+    font-size: 20.8px !important;
     font-weight: 500;
     line-height: 1.5;
     overflow-wrap: break-word;
@@ -76,8 +82,9 @@ h1, h2, h3, h4, h5, h6 {
 .page-header p {
     margin: 0;
     color: #666666;
-    font-family: var(--cls-body-font);
-    font-size: var(--cls-body-size);
+
+    font-family: var(--cls-body-font) !important;
+    font-size: 16px !important;
     line-height: 1.6;
     text-align: justify;
 }
@@ -109,8 +116,8 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .filters label {
-    font-family: var(--cls-body-font);
-    font-size: var(--cls-body-size);
+    font-family: var(--cls-body-font) !important;
+    font-size: 14px !important;
     font-weight: 600;
     color: #444444;
 }
@@ -126,8 +133,8 @@ h1, h2, h3, h4, h5, h6 {
     border-radius: 5px;
 
     color: #333333;
-    font-family: var(--cls-body-font);
-    font-size: var(--cls-body-size);
+    font-family: var(--cls-body-font) !important;
+    font-size: 14px !important;
 }
 
 .filters input:focus,
@@ -146,8 +153,8 @@ h1, h2, h3, h4, h5, h6 {
     border-radius: 5px;
 
     color: var(--cls-navy);
-    font-family: var(--cls-body-font);
-    font-size: var(--cls-body-size);
+    font-family: var(--cls-body-font) !important;
+    font-size: 14px !important;
     font-weight: 600;
 
     cursor: pointer;
@@ -165,8 +172,8 @@ h1, h2, h3, h4, h5, h6 {
     margin: 18px 0 30px !important;
 
     color: #666666;
-    font-family: var(--cls-body-font);
-    font-size: var(--cls-body-size);
+    font-family: var(--cls-body-font) !important;
+    font-size: 14px !important;
     line-height: 1.5;
 }
 
@@ -192,8 +199,8 @@ h1, h2, h3, h4, h5, h6 {
     border: 1px solid #e3e3e3;
     border-radius: 7px;
 
-    font-family: var(--cls-body-font);
-    font-size: var(--cls-body-size);
+    font-family: var(--cls-body-font) !important;
+    font-size: 16px !important;
     line-height: 1.6;
 }
 
@@ -203,8 +210,9 @@ h1, h2, h3, h4, h5, h6 {
     overflow-wrap: anywhere;
     color: #333333;
     text-align: justify;
-    font-family: var(--cls-body-font);
-    font-size: var(--cls-body-size);
+
+    font-family: var(--cls-body-font) !important;
+    font-size: 16px !important;
 }
 
 .publication-title em {
@@ -214,12 +222,14 @@ h1, h2, h3, h4, h5, h6 {
 
 .publication-title .text-muted {
     color: #666666;
-    font-size: 0.95em;
+    font-family: var(--cls-body-font) !important;
+    font-size: 14px !important;
 }
 
 .publication-title a {
     color: var(--cls-blue);
     text-decoration: none;
+    font-family: var(--cls-body-font) !important;
     font-weight: 400;
 }
 
@@ -233,8 +243,8 @@ h1, h2, h3, h4, h5, h6 {
     white-space: nowrap;
 
     color: #777777;
-    font-family: var(--cls-body-font);
-    font-size: var(--cls-body-size);
+    font-family: var(--cls-body-font) !important;
+    font-size: 14px !important;
     line-height: 1.6;
 
     padding-top: 3px;
@@ -264,8 +274,8 @@ h1, h2, h3, h4, h5, h6 {
     background: #f8f8fa;
     border-radius: 7px;
 
-    font-family: var(--cls-body-font);
-    font-size: var(--cls-body-size);
+    font-family: var(--cls-body-font) !important;
+    font-size: 16px !important;
 }
 
 /* Hidden elements */
@@ -284,8 +294,8 @@ footer {
     border-top: 1px solid #eeeeee;
 
     color: #888888;
-    font-family: var(--cls-body-font);
-    font-size: var(--cls-body-size);
+    font-family: var(--cls-body-font) !important;
+    font-size: 13px !important;
     line-height: 1.6;
 }
 
@@ -314,6 +324,7 @@ footer {
 
     .page-header h1 {
         padding: 14px;
+        font-size: 19px !important;
     }
 
     .filters {
