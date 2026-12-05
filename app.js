@@ -10,23 +10,30 @@ const categoryFilter = document.getElementById("categoryFilter");
 const clearButton = document.getElementById("clearFilters");
 const noResults = document.getElementById("noResults");
 
-let allPublications = [];
+let publications = [];
 
+function getYear(date) {
+    const match = String(date || "").match(/\b(19|20)\d{2}\b/);
+    return match ? match[0] : "";
+}
+
+// Categories are inferred from citation text because
+// the current API response does not provide a category field.
 function getCategory(citation) {
-    const text = citation.replace(/<[^>]*>/g, " ").toLowerCase();
+    const text = String(citation || "")
+        .replace(/<[^>]*>/g, " ")
+        .toLowerCase();
 
-    if (/patent number:/.test(text)) {
+    if (/\b(patent|patent number)\b/.test(text)) {
         return "Patents";
     }
 
-    if (
-        /supervisor:|dissertation|thesis|university of/.test(text)
-    ) {
+    if (/\b(thesis|dissertation)\b/.test(text)) {
         return "Theses";
     }
 
     if (
-        /desalination|journal|materials|science|proceedings|letters|research|chemistry|physics|engineering|catalysis|advanced|acs|nature communications|scientific reports|small|water research|nano/i.test(text)
+        /\b(journal|vol\.|volume|proceedings|desalination|applied catalysis|advanced materials|scientific reports)\b/.test(text)
     ) {
         return "Journal articles";
     }
@@ -34,97 +41,94 @@ function getCategory(citation) {
     return "Other publications";
 }
 
-// Safely preserve citation formatting and DOI links.
-function createSafeCitation(html) {
+function safeCitation(html) {
     const template = document.createElement("template");
     template.innerHTML = html || "";
 
-    const allowedTags = new Set([
-        "EM", "I", "B", "STRONG", "SPAN",
+    const allowed = [
+        "EM", "I", "STRONG", "B", "SPAN",
         "A", "SUB", "SUP", "BR"
-    ]);
+    ];
 
-    function clean(node) {
-        [...node.childNodes].forEach(child => {
-            if (child.nodeType !== Node.ELEMENT_NODE) {
+    function clean(parent) {
+        [...parent.children].forEach(element => {
+            if (!allowed.includes(element.tagName)) {
+                clean(element);
+                element.replaceWith(...element.childNodes);
                 return;
             }
 
-            if (!allowedTags.has(child.tagName)) {
-                clean(child);
-                child.replaceWith(...child.childNodes);
-                return;
-            }
+            if (element.tagName === "A") {
+                const href = element.getAttribute("href") || "";
 
-            if (child.tagName === "A") {
-                const href = child.getAttribute("href") || "";
-
-                if (!/^https:\/\//i.test(href)) {
-                    child.removeAttribute("href");
+                if (/^https:\/\/(dx\.)?doi\.org\//i.test(href)) {
+                    element.setAttribute("target", "_blank");
+                    element.setAttribute("rel", "noopener noreferrer");
                 } else {
-                    child.setAttribute("target", "_blank");
-                    child.setAttribute("rel", "noopener noreferrer");
+                    element.removeAttribute("href");
                 }
             }
 
-            [...child.attributes].forEach(attribute => {
+            [...element.attributes].forEach(attribute => {
                 if (
-                    child.tagName !== "A" ||
+                    element.tagName !== "A" ||
                     !["href", "target", "rel"].includes(attribute.name)
                 ) {
-                    child.removeAttribute(attribute.name);
+                    element.removeAttribute(attribute.name);
                 }
             });
 
-            clean(child);
+            clean(element);
         });
     }
 
     clean(template.content);
-
-    return template.content.cloneNode(true);
+    return template.content;
 }
 
 function populateFilters() {
     const years = [...new Set(
-        allPublications
-            .map(item => item.date?.substring(0, 4))
-            .filter(year => /^\d{4}$/.test(year))
-    )].sort((a, b) => b - a);
+        publications
+            .map(item => item.year)
+            .filter(Boolean)
+    )].sort((a, b) => Number(b) - Number(a));
 
-    const categories = [...new Set(
-        allPublications.map(item => item.category)
-    )].sort();
+    yearFilter.replaceChildren();
+    yearFilter.add(new Option("All years", ""));
 
-    yearFilter.replaceChildren(
-        new Option("All years", ""),
-        ...years.map(year => new Option(year, year))
-    );
+    years.forEach(year => {
+        yearFilter.add(new Option(year, year));
+    });
 
-    categoryFilter.replaceChildren(
-        new Option("All categories", ""),
-        ...categories.map(category =>
-            new Option(category, category)
-        )
-    );
+    const categories = [
+        "Journal articles",
+        "Theses",
+        "Patents",
+        "Other publications"
+    ];
+
+    categoryFilter.replaceChildren();
+    categoryFilter.add(new Option("All categories", ""));
+
+    categories.forEach(category => {
+        categoryFilter.add(new Option(category, category));
+    });
 }
 
 function renderPublications() {
-    const search = searchInput.value.trim().toLowerCase();
-    const selectedYear = yearFilter.value;
-    const selectedCategory = categoryFilter.value;
+    const query = searchInput.value.trim().toLowerCase();
+    const year = yearFilter.value;
+    const category = categoryFilter.value;
 
-    const filtered = allPublications.filter(publication => {
+    const filtered = publications.filter(item => {
         const matchesSearch =
-            !search || publication.searchText.includes(search);
+            !query || item.searchText.includes(query);
 
         const matchesYear =
-            !selectedYear ||
-            publication.date?.startsWith(selectedYear);
+            !year || item.year === year;
 
         const matchesCategory =
-            !selectedCategory ||
-            publication.category === selectedCategory;
+            !category || item.category === category;
 
         return matchesSearch && matchesYear && matchesCategory;
     });
@@ -133,19 +137,17 @@ function renderPublications() {
 
     const fragment = document.createDocumentFragment();
 
-    filtered.forEach(publication => {
+    filtered.forEach(item => {
         const row = document.createElement("article");
         row.className = "publication-row";
 
         const citation = document.createElement("div");
         citation.className = "publication-title";
-        citation.appendChild(
-            createSafeCitation(publication.cite)
-        );
+        citation.appendChild(safeCitation(item.cite));
 
         const date = document.createElement("div");
         date.className = "publication-date";
-        date.textContent = publication.date || "";
+        date.textContent = item.date || "";
 
         row.append(citation, date);
         fragment.appendChild(row);
@@ -154,9 +156,9 @@ function renderPublications() {
     container.appendChild(fragment);
 
     status.textContent =
-        `Showing ${filtered.length} of ${allPublications.length} publications`;
+        `Showing ${filtered.length} of ${publications.length} publications`;
 
-    noResults.hidden = filtered.length !== 0;
+    noResults.hidden = filtered.length > 0;
 }
 
 async function loadPublications() {
@@ -165,7 +167,7 @@ async function loadPublications() {
 
         const response = await fetch(API_URL, {
             headers: {
-                "Accept": "application/json"
+                Accept: "application/json"
             },
             cache: "no-store"
         });
@@ -177,28 +179,30 @@ async function loadPublications() {
         const data = await response.json();
 
         if (!Array.isArray(data)) {
-            throw new Error("Unexpected API response.");
+            throw new Error("The API did not return a publication list.");
         }
 
-        allPublications = data.map(publication => ({
-            ...publication,
-            category: getCategory(publication.cite || ""),
-            searchText: (
-                (publication.cite || "")
-                    .replace(/<[^>]*>/g, " ") +
-                " " +
-                (publication.date || "")
-            ).toLowerCase()
-        }));
+        publications = data.map(item => {
+            const cite = item.cite || "";
+
+            return {
+                cite,
+                date: item.date || "",
+                year: getYear(item.date),
+                category: getCategory(cite),
+                searchText: (
+                    cite.replace(/<[^>]*>/g, " ") +
+                    " " + (item.date || "")
+                ).toLowerCase()
+            };
+        });
 
         populateFilters();
         renderPublications();
 
     } catch (error) {
-        console.error("VESPERS publications error:", error);
-
-        status.textContent =
-            "Unable to load publications: " + error.message;
+        console.error("VESPERS error:", error);
+        status.textContent = "Unable to load publications: " + error.message;
     }
 }
 
@@ -210,7 +214,6 @@ clearButton.addEventListener("click", () => {
     searchInput.value = "";
     yearFilter.value = "";
     categoryFilter.value = "";
-
     renderPublications();
 });
 
