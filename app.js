@@ -2,13 +2,11 @@
 const API_URL =
     "https://cls-publications-proxy.hillarysoitta.workers.dev/";
 
-const container = document.getElementById("publications");
+const statusElement = document.getElementById("status");
+const publicationsElement = document.getElementById("publications");
 
-// Convert HTML citation text into readable plain text
 function cleanText(value) {
-    if (value === null || value === undefined) {
-        return "";
-    }
+    if (value === null || value === undefined) return "";
 
     if (typeof value === "object") {
         value = value.rendered || value.value || value.name || "";
@@ -18,41 +16,31 @@ function cleanText(value) {
 
     return parser
         .parseFromString(String(value), "text/html")
-        .body.textContent
-        .trim();
+        .body.textContent.trim();
 }
 
-// Find the first available field
 function getField(record, fields) {
     for (const field of fields) {
-        const value = record[field];
-
-        if (value !== null && value !== undefined && value !== "") {
-            return cleanText(value);
+        if (
+            record[field] !== undefined &&
+            record[field] !== null &&
+            record[field] !== ""
+        ) {
+            return cleanText(record[field]);
         }
     }
 
     return "";
 }
 
-// Identify the publication array
 function extractPublications(data) {
+    if (Array.isArray(data)) return data;
 
-    if (Array.isArray(data)) {
-        return data;
-    }
+    if (Array.isArray(data.results)) return data.results;
 
-    if (Array.isArray(data.results)) {
-        return data.results;
-    }
+    if (Array.isArray(data.publications)) return data.publications;
 
-    if (Array.isArray(data.publications)) {
-        return data.publications;
-    }
-
-    if (Array.isArray(data.data)) {
-        return data.data;
-    }
+    if (Array.isArray(data.data)) return data.data;
 
     if (data.data && Array.isArray(data.data.results)) {
         return data.data.results;
@@ -61,22 +49,17 @@ function extractPublications(data) {
     return null;
 }
 
-// Display publications
 function displayPublications(publications) {
-
-    container.replaceChildren();
+    publicationsElement.replaceChildren();
 
     if (publications.length === 0) {
-        const message = document.createElement("p");
-        message.className = "empty-message";
-        message.textContent = "No publications found.";
-
-        container.appendChild(message);
+        statusElement.textContent = "No publications found.";
         return;
     }
 
-    publications.forEach(publication => {
+    const fragment = document.createDocumentFragment();
 
+    publications.forEach(publication => {
         const row = document.createElement("div");
         row.className = "publication-row";
 
@@ -86,15 +69,15 @@ function displayPublications(publications) {
         const date = document.createElement("div");
         date.className = "publication-date";
 
-        const publicationTitle = getField(publication, [
+        title.textContent = getField(publication, [
             "title",
             "citation",
             "reference",
             "name",
             "publication"
-        ]);
+        ]) || "Untitled publication";
 
-        const publicationDate = getField(publication, [
+        date.textContent = getField(publication, [
             "publication_date",
             "publication_date_display",
             "published_date",
@@ -104,81 +87,62 @@ function displayPublications(publications) {
             "published"
         ]);
 
-        title.textContent =
-            publicationTitle || "Untitled publication";
-
-        date.textContent = publicationDate || "";
-
         row.appendChild(title);
         row.appendChild(date);
 
-        container.appendChild(row);
-
+        fragment.appendChild(row);
     });
+
+    publicationsElement.appendChild(fragment);
+
+    statusElement.textContent =
+        `${publications.length} publications loaded.`;
+
+    statusElement.className = "status success";
 }
 
-// Retrieve publications
 async function loadPublications() {
-
     try {
+        statusElement.textContent = "Loading publications...";
+        statusElement.className = "status";
 
         const response = await fetch(API_URL, {
             method: "GET",
             headers: {
                 "Accept": "application/json"
-            }
+            },
+            cache: "no-store"
         });
 
         if (!response.ok) {
+            const errorBody = await response.text();
+
             throw new Error(
-                `Cloudflare returned HTTP ${response.status}`
+                `HTTP ${response.status}: ${errorBody.slice(0, 250)}`
             );
         }
 
         const data = await response.json();
 
-        console.log("VESPERS API response:", data);
+        console.log("API response:", data);
 
         const publications = extractPublications(data);
 
         if (!publications) {
-            console.error(
-                "Unexpected API structure. Available keys:",
-                Object.keys(data)
-            );
-
             throw new Error(
-                "Could not identify the publications array."
+                "Unexpected JSON structure. Check the API response in Console."
             );
-        }
-
-        if (
-            publications.length > 0 &&
-            typeof publications[0] !== "object"
-        ) {
-            throw new Error("Unexpected publication record format.");
         }
 
         displayPublications(publications);
 
-        console.log(
-            `Successfully loaded ${publications.length} publications.`
-        );
-
     } catch (error) {
-
         console.error("VESPERS publication error:", error);
 
-        container.replaceChildren();
-
-        const message = document.createElement("p");
-        message.className = "error-message";
-
-        message.textContent =
+        statusElement.textContent =
             `Unable to load publications: ${error.message}`;
 
-        container.appendChild(message);
-
+        statusElement.className = "status error";
     }
 }
 
