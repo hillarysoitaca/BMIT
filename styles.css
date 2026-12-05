@@ -1,13 +1,95 @@
 
 /* =========================================
-   CLS TYPOGRAPHY
+   CLS CUSTOM FONTS
 ========================================= */
 
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap');
+@font-face {
+    font-family: 'Encode Sans';
+    src: url('../fonts/encodesans-regular-webfont.woff') format('woff');
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Encode Sans';
+    src: url('../fonts/encodesans-light-webfont.woff') format('woff');
+    font-weight: 300;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Encode Sans';
+    src: url('../fonts/encodesans-bold-webfont.woff') format('woff');
+    font-weight: 700;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Encode Sans';
+    src: url('../fonts/encodesans-extrabold-webfont.woff') format('woff');
+    font-weight: 900;
+    font-style: normal;
+}
+
+/* Encode Sans Condensed */
+@font-face {
+    font-family: 'Encode Sans Condensed';
+    src: url('../fonts/encodesanscondensed-regular-webfont.woff') format('woff');
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Encode Sans Condensed';
+    src: url('../fonts/encodesanscondensed-light-webfont.woff') format('woff');
+    font-weight: 300;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Encode Sans Condensed';
+    src: url('../fonts/encodesanscondensed-bold-webfont.woff') format('woff');
+    font-weight: 700;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Encode Sans Condensed';
+    src: url('../fonts/encodesanscondensed-extrabold-webfont.woff') format('woff');
+    font-weight: 900;
+    font-style: normal;
+}
+
+/* Decima Mono Pro */
+@font-face {
+    font-family: 'Decima Mono Pro';
+    src: url('../fonts/decimamonopro-webfont.woff') format('woff');
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Decima Mono Pro';
+    src: url('../fonts/decimamonopro-bold-webfont.woff') format('woff');
+    font-weight: 700;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Decima Mono Pro';
+    src: url('../fonts/decimamonoprolt-webfont.woff') format('woff');
+    font-weight: 300;
+    font-style: normal;
+}
+
+/* =========================================
+   CLS TYPOGRAPHY AND COLORS
+========================================= */
 
 :root {
-    --cls-heading-font: 'Oswald', sans-serif;
-    --cls-body-font: 'Montserrat', sans-serif;
+    --cls-heading-font: 'Encode Sans Condensed', sans-serif;
+    --cls-body-font: 'Encode Sans', sans-serif;
+    --cls-date-font: 'Decima Mono Pro', monospace;
 
     --cls-heading-size: 1.3em;
     --cls-body-size: 1.05em;
@@ -53,7 +135,7 @@ h4,
 h5,
 h6 {
     font-family: var(--cls-heading-font) !important;
-    font-weight: 500;
+    font-weight: 700;
 }
 
 /* Page header */
@@ -74,7 +156,7 @@ h6 {
 
     font-family: var(--cls-heading-font) !important;
     font-size: 20.8px !important;
-    font-weight: 500;
+    font-weight: 700;
     line-height: 1.5;
     overflow-wrap: break-word;
 }
@@ -118,7 +200,7 @@ h6 {
 .filters label {
     font-family: var(--cls-body-font) !important;
     font-size: 14px !important;
-    font-weight: 600;
+    font-weight: 700;
     color: #444444;
 }
 
@@ -155,7 +237,7 @@ h6 {
     color: var(--cls-navy);
     font-family: var(--cls-body-font) !important;
     font-size: 14px !important;
-    font-weight: 600;
+    font-weight: 700;
 
     cursor: pointer;
 }
@@ -213,11 +295,12 @@ h6 {
 
     font-family: var(--cls-body-font) !important;
     font-size: 16px !important;
+    font-weight: 400;
 }
 
 .publication-title em {
     color: var(--cls-purple);
-    font-weight: 600;
+    font-weight: 700;
 }
 
 .publication-title .text-muted {
@@ -237,14 +320,18 @@ h6 {
     text-decoration: underline;
 }
 
-/* Publication date */
+/* =========================================
+   PUBLICATION DATE
+========================================= */
+
 .publication-date {
     text-align: right;
     white-space: nowrap;
 
     color: #777777;
-    font-family: var(--cls-body-font) !important;
-    font-size: 14px !important;
+    font-family: var(--cls-date-font) !important;
+    font-size: 13px !important;
+    font-weight: 400;
     line-height: 1.6;
 
     padding-top: 3px;
