@@ -1,5 +1,5 @@
 
-const API_URL = "https://user.lightsource.ca/api/v1/publications/vespers/?format=json";
+const API_URL = "https://cls-publications-proxy.hillarysoitta.workers.dev/";
 
 async function loadPublications() {
     const container = document.getElementById("publications");
