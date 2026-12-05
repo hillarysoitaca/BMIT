@@ -4,35 +4,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <meta name="description" content="VESPERS beamline research publications">
     <title>VESPERS Publications</title>
-
-    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./style.css?v=3">
 </head>
-
 <body>
 
     <main class="container">
 
-        <header class="page-header">
-            <h2>Publications</h2>
-            <p>
-                Explore research publications associated with
-                the VESPERS beamline.
-            </p>
-        </header>
+        <h2>Publications</h2>
 
-        <section id="publications" aria-live="polite">
-            <p class="loading">Loading publications...</p>
-        </section>
+        <p class="description">
+            Explore research publications associated with the VESPERS beamline.
+        </p>
 
-        <footer>
-            <span>Canadian Light Source</span>
-        </footer>
+        <div id="status" class="status" role="status" aria-live="polite">
+            Loading publications...
+        </div>
+
+        <div id="publications"></div>
+
+        <footer>Canadian Light Source</footer>
 
     </main>
 
-    <script src="./app.js"></script>
+    <script src="./app.js?v=3"></script>
 
 </body>
 </html>
