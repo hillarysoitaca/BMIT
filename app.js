@@ -17,47 +17,39 @@ async function loadPublications() {
             throw new Error(`HTTP ${response.status}`);
         }
 
-        const publications = await response.json();
+        const data = await response.json();
 
-        if (!Array.isArray(publications)) {
-            throw new Error("Invalid publication data.");
-        }
+        console.log("FULL API DATA:", data);
+        console.log("FIRST RECORD:", data[0]);
+        console.log("FIRST RECORD KEYS:", Object.keys(data[0] || {}));
+        console.log("FIRST CITATION:", data[0]?.cite);
 
         container.replaceChildren();
 
-        publications.forEach(publication => {
+        data.forEach((publication, index) => {
             const row = document.createElement("div");
             row.className = "publication-row";
 
             const citation = document.createElement("div");
             citation.className = "publication-title";
 
-            // The API uses "cite", NOT "title".
-            citation.innerHTML = publication.cite || "Citation unavailable";
+            citation.textContent =
+                publication.cite ||
+                "CITE FIELD NOT FOUND - Record " + index;
 
             const date = document.createElement("div");
             date.className = "publication-date";
-
             date.textContent = publication.date || "";
 
-            row.appendChild(citation);
-            row.appendChild(date);
-
+            row.append(citation, date);
             container.appendChild(row);
         });
 
-        status.textContent =
-            `${publications.length} publications loaded.`;
-
-        status.className = "status success";
+        status.textContent = `${data.length} publications loaded.`;
 
     } catch (error) {
-        console.error(error);
-
-        status.textContent =
-            "Unable to load publications: " + error.message;
-
-        status.className = "status error";
+        console.error("ERROR:", error);
+        status.textContent = error.message;
     }
 }
 
