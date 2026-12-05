@@ -1,5 +1,8 @@
 
-/* CLS Fonts */
+/* =========================================
+   CLS TYPOGRAPHY
+========================================= */
+
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap');
 
 /* Global styles */
@@ -23,7 +26,10 @@ body {
     margin: 0 auto;
 }
 
-/* Page header */
+/* =========================================
+   PAGE HEADER
+========================================= */
+
 .page-header {
     margin-bottom: 25px;
 }
@@ -55,7 +61,10 @@ body {
     text-align: justify;
 }
 
-/* Filters */
+/* =========================================
+   SEARCH AND FILTERS
+========================================= */
+
 .filters {
     display: grid;
     grid-template-columns: 2fr 1fr 1.3fr auto;
@@ -127,9 +136,12 @@ body {
     background: #f0f1f5;
 }
 
-/* Results information */
+/* =========================================
+   RESULTS INFORMATION
+========================================= */
+
 .results-info {
-    margin: 18px 0 12px;
+    margin: 18px 0 30px !important;
 
     color: #666666;
     font-family: 'Montserrat', sans-serif;
@@ -137,14 +149,17 @@ body {
     line-height: 1.5;
 }
 
-/* Publications list */
+/* =========================================
+   PUBLICATIONS LIST
+========================================= */
+
 .publications {
     display: flex;
     flex-direction: column;
     gap: 12px;
 }
 
-/* Publication rows */
+/* Individual publication */
 .publication-row {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 110px;
@@ -204,7 +219,21 @@ body {
     padding-top: 3px;
 }
 
-/* No results */
+/* =========================================
+   YEAR DIVIDER (OPTIONAL)
+========================================= */
+
+.publication-row.year-end {
+    border-bottom: 2px solid #000c34;
+    border-radius: 0;
+    margin-bottom: 12px;
+    padding-bottom: 22px;
+}
+
+/* =========================================
+   NO RESULTS
+========================================= */
+
 .no-results {
     padding: 30px;
 
@@ -223,7 +252,10 @@ body {
     display: none !important;
 }
 
-/* Footer */
+/* =========================================
+   FOOTER
+========================================= */
+
 footer {
     margin-top: 30px;
     padding-top: 15px;
@@ -236,7 +268,10 @@ footer {
     line-height: 1.6;
 }
 
-/* Tablet */
+/* =========================================
+   TABLET
+========================================= */
+
 @media (max-width: 800px) {
     .filters {
         grid-template-columns: 1fr 1fr;
@@ -247,7 +282,10 @@ footer {
     }
 }
 
-/* Mobile */
+/* =========================================
+   MOBILE
+========================================= */
+
 @media (max-width: 550px) {
     body {
         padding: 20px 12px;
@@ -269,6 +307,10 @@ footer {
 
     #clearFilters {
         width: 100%;
+    }
+
+    .results-info {
+        margin-bottom: 30px !important;
     }
 
     .publication-row {
