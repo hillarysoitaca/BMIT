@@ -5,81 +5,215 @@
 
 body {
     margin: 0;
-    padding: 20px;
-    background: #ffffff;
-    color: #333333;
+    padding: 35px 20px;
+    background: #f7f8fa;
+    color: #30343b;
     font-family: Arial, Helvetica, sans-serif;
     font-size: 15px;
-}
-
-.container {
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
-}
-
-h2 {
-    margin: 0 0 10px;
-    color: #512d6d;
-    font-size: 25px;
-    font-weight: 600;
-}
-
-.description {
-    margin: 0 0 25px;
-    color: #555555;
     line-height: 1.6;
 }
 
-.status {
-    padding: 12px 0;
-    color: #666666;
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
 }
 
-.status.error {
-    color: #b00020;
+.page-header {
+    margin-bottom: 28px;
 }
 
-.status.success {
-    color: #237a45;
+.page-header h1 {
+    margin: 0 0 8px;
+    color: #512d6d;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.page-header p {
+    margin: 0;
+    color: #667085;
+    font-size: 15px;
+}
+
+.filters {
+    display: grid;
+    grid-template-columns: minmax(240px, 2fr) 1fr 1.2fr auto;
+    gap: 14px;
+    align-items: end;
+    padding: 20px;
+    margin-bottom: 20px;
+    background: #ffffff;
+    border: 1px solid #e4e7ec;
+    border-radius: 10px;
+}
+
+.search-wrapper,
+.filter-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.filters label {
+    color: #344054;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.filters input,
+.filters select {
+    width: 100%;
+    height: 43px;
+    padding: 0 12px;
+    border: 1px solid #d0d5dd;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #344054;
+    font-size: 14px;
+    outline: none;
+}
+
+.filters input:focus,
+.filters select:focus {
+    border-color: #512d6d;
+    box-shadow: 0 0 0 3px rgba(81, 45, 109, 0.10);
+}
+
+#clearFilters {
+    height: 43px;
+    padding: 0 17px;
+    border: 1px solid #512d6d;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #512d6d;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#clearFilters:hover {
+    background: #f5f0f8;
+}
+
+.results-info {
+    margin: 20px 0 12px;
+    color: #667085;
+    font-size: 13px;
+}
+
+.publications {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 }
 
 .publication-row {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 110px;
-    gap: 20px;
-    padding: 15px 0;
-    border-bottom: 1px solid #e5e5e5;
+    grid-template-columns: minmax(0, 1fr) 120px;
+    gap: 22px;
+    padding: 20px 22px;
+    background: #ffffff;
+    border: 1px solid #e4e7ec;
+    border-radius: 9px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.publication-row:hover {
+    border-color: #c7b5d3;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
 }
 
 .publication-title {
-    line-height: 1.6;
+    color: #344054;
+    line-height: 1.75;
     overflow-wrap: anywhere;
 }
 
-.publication-date {
-    color: #666666;
-    text-align: right;
-    white-space: nowrap;
+.publication-title em {
+    color: #512d6d;
+    font-weight: 600;
+}
+
+.publication-title .text-muted {
+    color: #667085;
     font-size: 14px;
 }
 
+.publication-title a {
+    color: #005eb8;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.publication-title a:hover {
+    text-decoration: underline;
+}
+
+.publication-date {
+    color: #667085;
+    font-size: 13px;
+    text-align: right;
+    white-space: nowrap;
+    padding-top: 3px;
+}
+
+.no-results {
+    padding: 35px 20px;
+    text-align: center;
+    color: #667085;
+    background: #ffffff;
+    border: 1px solid #e4e7ec;
+    border-radius: 9px;
+}
+
 footer {
-    margin-top: 30px;
-    padding-top: 12px;
-    border-top: 1px solid #eeeeee;
-    color: #777777;
+    margin-top: 35px;
+    padding-top: 18px;
+    border-top: 1px solid #e4e7ec;
+    color: #98a2b3;
     font-size: 12px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 800px) {
+    .filters {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .search-wrapper {
+        grid-column: 1 / -1;
+    }
 }
 
 @media (max-width: 600px) {
     body {
-        padding: 12px;
+        padding: 22px 12px;
+    }
+
+    .page-header h1 {
+        font-size: 25px;
+    }
+
+    .filters {
+        grid-template-columns: 1fr;
+        padding: 15px;
+    }
+
+    .search-wrapper {
+        grid-column: auto;
+    }
+
+    #clearFilters {
+        width: 100%;
     }
 
     .publication-row {
         grid-template-columns: 1fr;
-        gap: 5px;
+        gap: 8px;
+        padding: 16px;
     }
 
     .publication-date {
