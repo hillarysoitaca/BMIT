@@ -1,282 +1,12 @@
 
 /* =========================================
-   CLS CUSTOM FONTS
-========================================= */
-
-@font-face {
-    font-family: 'Encode Sans';
-    src: url('../fonts/encodesans-regular-webfont.woff') format('woff');
-    font-weight: 400;
-    font-style: normal;
-}
-
-@font-face {
-    font-family: 'Encode Sans';
-    src: url('../fonts/encodesans-light-webfont.woff') format('woff');
-    font-weight: 300;
-    font-style: normal;
-}
-
-@font-face {
-    font-family: 'Encode Sans';
-    src: url('../fonts/encodesans-bold-webfont.woff') format('woff');
-    font-weight: 700;
-    font-style: normal;
-}
-
-@font-face {
-    font-family: 'Encode Sans';
-    src: url('../fonts/encodesans-extrabold-webfont.woff') format('woff');
-    font-weight: 900;
-    font-style: normal;
-}
-
-/* Encode Sans Condensed */
-@font-face {
-    font-family: 'Encode Sans Condensed';
-    src: url('../fonts/encodesanscondensed-regular-webfont.woff') format('woff');
-    font-weight: 400;
-    font-style: normal;
-}
-
-@font-face {
-    font-family: 'Encode Sans Condensed';
-    src: url('../fonts/encodesanscondensed-light-webfont.woff') format('woff');
-    font-weight: 300;
-    font-style: normal;
-}
-
-@font-face {
-    font-family: 'Encode Sans Condensed';
-    src: url('../fonts/encodesanscondensed-bold-webfont.woff') format('woff');
-    font-weight: 700;
-    font-style: normal;
-}
-
-@font-face {
-    font-family: 'Encode Sans Condensed';
-    src: url('../fonts/encodesanscondensed-extrabold-webfont.woff') format('woff');
-    font-weight: 900;
-    font-style: normal;
-}
-
-/* Decima Mono Pro */
-@font-face {
-    font-family: 'Decima Mono Pro';
-    src: url('../fonts/decimamonopro-webfont.woff') format('woff');
-    font-weight: 400;
-    font-style: normal;
-}
-
-@font-face {
-    font-family: 'Decima Mono Pro';
-    src: url('../fonts/decimamonopro-bold-webfont.woff') format('woff');
-    font-weight: 700;
-    font-style: normal;
-}
-
-@font-face {
-    font-family: 'Decima Mono Pro';
-    src: url('../fonts/decimamonoprolt-webfont.woff') format('woff');
-    font-weight: 300;
-    font-style: normal;
-}
-
-/* =========================================
-   CLS TYPOGRAPHY AND COLORS
-========================================= */
-
-:root {
-    --cls-heading-font: 'Encode Sans Condensed', sans-serif;
-    --cls-body-font: 'Encode Sans', sans-serif;
-    --cls-date-font: 'Decima Mono Pro', monospace;
-
-    --cls-heading-size: 1.3em;
-    --cls-body-size: 1.05em;
-
-    --cls-navy: #000c34;
-    --cls-purple: #512d6d;
-    --cls-blue: #005eb8;
-}
-
-/* =========================================
-   GLOBAL STYLES
-========================================= */
-
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    padding: 30px 20px;
-    background: #ffffff;
-    color: #333333;
-
-    font-family: var(--cls-body-font) !important;
-    font-size: 16px !important;
-    font-weight: 400;
-    line-height: 1.6;
-}
-
-.container {
-    max-width: 1150px;
-    margin: 0 auto;
-}
-
-/* =========================================
-   HEADINGS
-========================================= */
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-    font-family: var(--cls-heading-font) !important;
-    font-weight: 700;
-}
-
-/* Page header */
-.page-header {
-    margin-bottom: 25px;
-}
-
-.page-header h1 {
-    position: relative;
-    display: block;
-    width: 100%;
-    margin: 0 0 12px;
-    padding: 1rem;
-
-    color: #f1ede4;
-    background: var(--cls-navy);
-    border-radius: 8px;
-
-    font-family: var(--cls-heading-font) !important;
-    font-size: 20.8px !important;
-    font-weight: 700;
-    line-height: 1.5;
-    overflow-wrap: break-word;
-}
-
-.page-header p {
-    margin: 0;
-    color: #666666;
-
-    font-family: var(--cls-body-font) !important;
-    font-size: 16px !important;
-    line-height: 1.6;
-    text-align: justify;
-}
-
-/* =========================================
-   SEARCH AND FILTERS
-========================================= */
-
-.filters {
-    display: grid;
-    grid-template-columns: 2fr 1fr 1.3fr auto;
-    gap: 14px;
-    align-items: end;
-
-    padding: 18px;
-    margin-bottom: 30px;
-
-    background: #f8f8fa;
-    border: 1px solid #e5e5e5;
-    border-radius: 8px;
-}
-
-.search-wrapper,
-.filter-wrapper {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    min-width: 0;
-}
-
-.filters label {
-    font-family: var(--cls-body-font) !important;
-    font-size: 14px !important;
-    font-weight: 700;
-    color: #444444;
-}
-
-.filters input,
-.filters select {
-    width: 100%;
-    height: 42px;
-    padding: 0 11px;
-
-    background: #ffffff;
-    border: 1px solid #cccccc;
-    border-radius: 5px;
-
-    color: #333333;
-    font-family: var(--cls-body-font) !important;
-    font-size: 14px !important;
-}
-
-.filters input:focus,
-.filters select:focus {
-    outline: 2px solid rgba(0, 12, 52, 0.2);
-    border-color: var(--cls-navy);
-}
-
-/* Clear filters */
-#clearFilters {
-    height: 42px;
-    padding: 0 16px;
-
-    background: #ffffff;
-    border: 1px solid var(--cls-navy);
-    border-radius: 5px;
-
-    color: var(--cls-navy);
-    font-family: var(--cls-body-font) !important;
-    font-size: 14px !important;
-    font-weight: 700;
-
-    cursor: pointer;
-}
-
-#clearFilters:hover {
-    background: #f0f1f5;
-}
-
-/* =========================================
-   RESULTS INFORMATION
-========================================= */
-
-.results-info {
-    margin: 18px 0 30px !important;
-
-    color: #666666;
-    font-family: var(--cls-body-font) !important;
-    font-size: 14px !important;
-    line-height: 1.5;
-}
-
-/* =========================================
    PUBLICATIONS LIST
 ========================================= */
 
 .publications {
     display: flex;
     flex-direction: column;
-    gap: 30px;
-}
-.publication-row {
-    padding: 0 0 20px 0;
-    margin-bottom: 20px;
-    border-bottom: 1px solid #d9d9d9;
-}
-
-.publication-row:last-child {
-    border-bottom: none;
-    margin-bottom: 0;
+    gap: 0;
 }
 
 /* Individual publication */
@@ -285,11 +15,14 @@ h6 {
     grid-template-columns: minmax(0, 1fr) 110px;
     gap: 20px;
 
-    padding: 18px 20px;
+    padding: 20px 0;
 
     background: #ffffff;
-    border: 1px solid #e3e3e3;
-    border-radius: 7px;
+
+    /* Divider after each publication */
+    border: none;
+    border-bottom: 1px solid #d9d9d9;
+    border-radius: 0;
 
     font-family: var(--cls-body-font) !important;
     font-size: 16px !important;
@@ -353,61 +86,8 @@ h6 {
 
 .publication-row.year-end {
     border-bottom: 2px solid var(--cls-navy);
-    border-radius: 0;
-    margin-bottom: 12px;
-    padding-bottom: 22px;
-}
-
-/* =========================================
-   NO RESULTS
-========================================= */
-
-.no-results {
-    padding: 30px;
-
-    text-align: center;
-    color: #666666;
-
-    background: #f8f8fa;
-    border-radius: 7px;
-
-    font-family: var(--cls-body-font) !important;
-    font-size: 16px !important;
-}
-
-/* Hidden elements */
-[hidden] {
-    display: none !important;
-}
-
-/* =========================================
-   FOOTER
-========================================= */
-
-footer {
-    margin-top: 30px;
-    padding-top: 15px;
-
-    border-top: 1px solid #eeeeee;
-
-    color: #888888;
-    font-family: var(--cls-body-font) !important;
-    font-size: 13px !important;
-    line-height: 1.6;
-}
-
-/* =========================================
-   TABLET
-========================================= */
-
-@media (max-width: 800px) {
-    .filters {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .search-wrapper {
-        grid-column: 1 / -1;
-    }
+    margin-bottom: 0;
+    padding-bottom: 20px;
 }
 
 /* =========================================
@@ -415,36 +95,10 @@ footer {
 ========================================= */
 
 @media (max-width: 550px) {
-    body {
-        padding: 20px 12px;
-    }
-
-    .page-header h1 {
-        padding: 14px;
-        font-size: 19px !important;
-    }
-
-    .filters {
-        grid-template-columns: 1fr;
-        margin-bottom: 30px;
-    }
-
-    .search-wrapper {
-        grid-column: auto;
-    }
-
-    #clearFilters {
-        width: 100%;
-    }
-
-    .results-info {
-        margin-bottom: 30px !important;
-    }
-
     .publication-row {
         grid-template-columns: 1fr;
         gap: 5px;
-        padding: 15px;
+        padding: 15px 0;
     }
 
     .publication-date {
