@@ -5,99 +5,96 @@
 
 body {
     margin: 0;
-    padding: 35px 20px;
-    background: #f7f8fa;
-    color: #30343b;
+    padding: 30px 20px;
+    background: #ffffff;
+    color: #333333;
     font-family: Arial, Helvetica, sans-serif;
     font-size: 15px;
     line-height: 1.6;
 }
 
 .container {
-    max-width: 1100px;
+    max-width: 1150px;
     margin: 0 auto;
 }
 
 .page-header {
-    margin-bottom: 28px;
+    margin-bottom: 25px;
 }
 
 .page-header h1 {
-    margin: 0 0 8px;
+    margin: 0 0 6px;
     color: #512d6d;
-    font-size: 30px;
-    font-weight: 700;
+    font-size: 28px;
 }
 
 .page-header p {
     margin: 0;
-    color: #667085;
-    font-size: 15px;
+    color: #666666;
 }
 
 .filters {
     display: grid;
-    grid-template-columns: minmax(240px, 2fr) 1fr 1.2fr auto;
+    grid-template-columns: 2fr 1fr 1.3fr auto;
     gap: 14px;
     align-items: end;
-    padding: 20px;
+    padding: 18px;
     margin-bottom: 20px;
-    background: #ffffff;
-    border: 1px solid #e4e7ec;
-    border-radius: 10px;
+    background: #f8f8fa;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
 }
 
 .search-wrapper,
 .filter-wrapper {
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    gap: 6px;
+    min-width: 0;
 }
 
 .filters label {
-    color: #344054;
     font-size: 13px;
     font-weight: 600;
+    color: #444444;
 }
 
 .filters input,
 .filters select {
     width: 100%;
-    height: 43px;
-    padding: 0 12px;
-    border: 1px solid #d0d5dd;
-    border-radius: 6px;
+    height: 42px;
+    padding: 0 11px;
     background: #ffffff;
-    color: #344054;
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+    color: #333333;
     font-size: 14px;
-    outline: none;
 }
 
 .filters input:focus,
 .filters select:focus {
+    outline: 2px solid rgba(81, 45, 109, 0.2);
     border-color: #512d6d;
-    box-shadow: 0 0 0 3px rgba(81, 45, 109, 0.10);
 }
 
 #clearFilters {
-    height: 43px;
-    padding: 0 17px;
-    border: 1px solid #512d6d;
-    border-radius: 6px;
+    height: 42px;
+    padding: 0 16px;
     background: #ffffff;
+    border: 1px solid #512d6d;
+    border-radius: 5px;
     color: #512d6d;
-    font-size: 14px;
     font-weight: 600;
     cursor: pointer;
 }
 
 #clearFilters:hover {
-    background: #f5f0f8;
+    background: #f2edf5;
 }
 
 .results-info {
-    margin: 20px 0 12px;
-    color: #667085;
+    margin: 18px 0 12px;
+    color: #666666;
     font-size: 13px;
 }
 
@@ -109,23 +106,16 @@ body {
 
 .publication-row {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 120px;
-    gap: 22px;
-    padding: 20px 22px;
+    grid-template-columns: minmax(0, 1fr) 110px;
+    gap: 20px;
+    padding: 18px 20px;
     background: #ffffff;
-    border: 1px solid #e4e7ec;
-    border-radius: 9px;
-    transition: border-color 0.2s, box-shadow 0.2s;
-}
-
-.publication-row:hover {
-    border-color: #c7b5d3;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+    border: 1px solid #e3e3e3;
+    border-radius: 7px;
 }
 
 .publication-title {
-    color: #344054;
-    line-height: 1.75;
+    line-height: 1.8;
     overflow-wrap: anywhere;
 }
 
@@ -135,14 +125,13 @@ body {
 }
 
 .publication-title .text-muted {
-    color: #667085;
+    color: #666666;
     font-size: 14px;
 }
 
 .publication-title a {
     color: #005eb8;
     text-decoration: none;
-    overflow-wrap: anywhere;
 }
 
 .publication-title a:hover {
@@ -150,32 +139,31 @@ body {
 }
 
 .publication-date {
-    color: #667085;
-    font-size: 13px;
     text-align: right;
     white-space: nowrap;
+    color: #777777;
+    font-size: 13px;
     padding-top: 3px;
 }
 
 .no-results {
-    padding: 35px 20px;
+    padding: 30px;
     text-align: center;
-    color: #667085;
-    background: #ffffff;
-    border: 1px solid #e4e7ec;
-    border-radius: 9px;
-}
-
-footer {
-    margin-top: 35px;
-    padding-top: 18px;
-    border-top: 1px solid #e4e7ec;
-    color: #98a2b3;
-    font-size: 12px;
+    color: #666666;
+    background: #f8f8fa;
+    border-radius: 7px;
 }
 
 [hidden] {
     display: none !important;
+}
+
+footer {
+    margin-top: 30px;
+    padding-top: 15px;
+    border-top: 1px solid #eeeeee;
+    color: #888888;
+    font-size: 12px;
 }
 
 @media (max-width: 800px) {
@@ -188,18 +176,13 @@ footer {
     }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 550px) {
     body {
-        padding: 22px 12px;
-    }
-
-    .page-header h1 {
-        font-size: 25px;
+        padding: 20px 12px;
     }
 
     .filters {
         grid-template-columns: 1fr;
-        padding: 15px;
     }
 
     .search-wrapper {
@@ -212,8 +195,7 @@ footer {
 
     .publication-row {
         grid-template-columns: 1fr;
-        gap: 8px;
-        padding: 16px;
+        gap: 5px;
     }
 
     .publication-date {
