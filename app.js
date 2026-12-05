@@ -1,6 +1,5 @@
 
-const API_URL =
-    "https://cls-publications-proxy.hillarysoitta.workers.dev/";
+const API_URL = "https://cls-publications-proxy.hillarysoitta.workers.dev/";
 
 const statusElement = document.getElementById("status");
 const publicationsElement = document.getElementById("publications");
@@ -8,103 +7,37 @@ const publicationsElement = document.getElementById("publications");
 function cleanText(value) {
     if (value === null || value === undefined) return "";
 
-    if (typeof value === "object") {
-        value = value.rendered || value.value || value.name || "";
-    }
-
     const parser = new DOMParser();
 
     return parser
         .parseFromString(String(value), "text/html")
-        .body.textContent.trim();
+        .body.textContent
+        .replace(/\s+/g, " ")
+        .trim();
 }
 
-function getField(record, fields) {
-    for (const field of fields) {
-        if (
-            record[field] !== undefined &&
-            record[field] !== null &&
-            record[field] !== ""
-        ) {
-            return cleanText(record[field]);
-        }
+function formatDate(value) {
+    if (!value) return "";
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) {
+        return cleanText(value);
     }
 
-    return "";
-}
-
-function extractPublications(data) {
-    if (Array.isArray(data)) return data;
-
-    if (Array.isArray(data.results)) return data.results;
-
-    if (Array.isArray(data.publications)) return data.publications;
-
-    if (Array.isArray(data.data)) return data.data;
-
-    if (data.data && Array.isArray(data.data.results)) {
-        return data.data.results;
-    }
-
-    return null;
-}
-
-function displayPublications(publications) {
-    publicationsElement.replaceChildren();
-
-    if (publications.length === 0) {
-        statusElement.textContent = "No publications found.";
-        return;
-    }
-
-    const fragment = document.createDocumentFragment();
-
-    publications.forEach(publication => {
-        const row = document.createElement("div");
-        row.className = "publication-row";
-
-        const title = document.createElement("div");
-        title.className = "publication-title";
-
-        const date = document.createElement("div");
-        date.className = "publication-date";
-
-        title.textContent = getField(publication, [
-            "title",
-            "citation",
-            "reference",
-            "name",
-            "publication"
-        ]) || "Untitled publication";
-
-        date.textContent = getField(publication, [
-            "publication_date",
-            "publication_date_display",
-            "published_date",
-            "date",
-            "publication_year",
-            "year",
-            "published"
-        ]);
-
-        row.appendChild(title);
-        row.appendChild(date);
-
-        fragment.appendChild(row);
-    });
-
-    publicationsElement.appendChild(fragment);
-
-    statusElement.textContent =
-        `${publications.length} publications loaded.`;
-
-    statusElement.className = "status success";
+    return new Intl.DateTimeFormat("en-CA", {
+        year: "numeric",
+        month: "short",
+        day: "numeric",
+        timeZone: "UTC"
+    }).format(date);
 }
 
 async function loadPublications() {
     try {
         statusElement.textContent = "Loading publications...";
         statusElement.className = "status";
+        publicationsElement.replaceChildren();
 
         const response = await fetch(API_URL, {
             method: "GET",
@@ -115,29 +48,58 @@ async function loadPublications() {
         });
 
         if (!response.ok) {
-            const errorBody = await response.text();
-
-            throw new Error(
-                `HTTP ${response.status}: ${errorBody.slice(0, 250)}`
-            );
+            throw new Error(`HTTP error: ${response.status}`);
         }
 
         const data = await response.json();
 
-        console.log("API response:", data);
+        console.log("VESPERS API response:", data);
 
-        const publications = extractPublications(data);
-
-        if (!publications) {
-            throw new Error(
-                "Unexpected JSON structure. Check the API response in Console."
-            );
+        // The actual API response is an array of objects
+        // containing "cite" and "date".
+        if (!Array.isArray(data)) {
+            throw new Error("The API did not return a publication array.");
         }
 
-        displayPublications(publications);
+        if (data.length === 0) {
+            statusElement.textContent = "No publications found.";
+            return;
+        }
+
+        const fragment = document.createDocumentFragment();
+
+        data.forEach(publication => {
+            const row = document.createElement("div");
+            row.className = "publication-row";
+
+            const title = document.createElement("div");
+            title.className = "publication-title";
+
+            const date = document.createElement("div");
+            date.className = "publication-date";
+
+            title.textContent =
+                cleanText(publication.cite) ||
+                cleanText(publication.title) ||
+                "Untitled publication";
+
+            date.textContent = formatDate(publication.date);
+
+            row.appendChild(title);
+            row.appendChild(date);
+
+            fragment.appendChild(row);
+        });
+
+        publicationsElement.appendChild(fragment);
+
+        statusElement.textContent =
+            `${data.length} publications loaded.`;
+
+        statusElement.className = "status success";
 
     } catch (error) {
-        console.error("VESPERS publication error:", error);
+        console.error("VESPERS publications error:", error);
 
         statusElement.textContent =
             `Unable to load publications: ${error.message}`;
