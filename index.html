@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -5,7 +6,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="Research publications associated with the VESPERS beamline at Canadian Light Source.">
+    <meta name="description"
+          content="Explore research publications associated with the VESPERS beamline at Canadian Light Source.">
 
     <title>VESPERS Publications | Canadian Light Source</title>
 
@@ -18,7 +20,7 @@
 
     <main class="publications-wrapper">
 
-        <!-- Page Header -->
+        <!-- Header -->
         <header class="publications-header">
 
             <h1>Publications</h1>
@@ -29,12 +31,100 @@
 
         </header>
 
-        <!-- Loading / Error Status -->
-        <div id="status" class="status">
+
+        <!-- Search and Filters -->
+        <section class="filter-section">
+
+            <div class="search-group">
+
+                <label for="search">Search publications</label>
+
+                <input
+                    type="search"
+                    id="search"
+                    placeholder="Search title, author, journal or DOI..."
+                    autocomplete="off"
+                >
+
+            </div>
+
+
+            <div class="filter-row">
+
+                <div class="filter-group">
+
+                    <label for="yearFilter">Year</label>
+
+                    <select id="yearFilter">
+
+                        <option value="all">All years</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="filter-group">
+
+                    <label for="categoryFilter">Category</label>
+
+                    <select id="categoryFilter">
+
+                        <option value="all">All categories</option>
+
+                        <option value="Journal articles">
+                            Journal articles
+                        </option>
+
+                        <option value="Theses">
+                            Theses
+                        </option>
+
+                        <option value="Patents">
+                            Patents
+                        </option>
+
+                        <option value="Other publications">
+                            Other publications
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="clear-group">
+
+                    <button id="clearFilters" type="button">
+                        Clear filters
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Results Status -->
+        <div id="status" class="status" aria-live="polite">
             Loading publications...
         </div>
 
-        <!-- Publications -->
+
+        <!-- No Results -->
+        <div id="noResults" class="no-results" hidden>
+
+            <h3>No publications found</h3>
+
+            <p>
+                Try changing your search terms or clearing your filters.
+            </p>
+
+        </div>
+
+
+        <!-- Publications List -->
         <section
             id="publications"
             class="publications-list"
