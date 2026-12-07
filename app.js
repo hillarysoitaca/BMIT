@@ -1,4 +1,4 @@
-```javascript
+
 /* =========================================
    BMIT PUBLICATIONS
    CANADIAN LIGHT SOURCE
