@@ -1,3 +1,4 @@
+```javascript
 /* =========================================
    VESPERS PUBLICATIONS
    CANADIAN LIGHT SOURCE
@@ -9,6 +10,7 @@
    - Clear filters
    - Dynamic publication count
    - Automatic year detection
+   - Divider after every publication
 ========================================= */
 
 
@@ -88,6 +90,7 @@ async function loadPublications() {
 
 
         // API must return a top-level array
+
         if (!Array.isArray(data)) {
 
             throw new Error(
@@ -98,6 +101,7 @@ async function loadPublications() {
 
 
         // Store original publication records
+
         allPublications = data.map((publication, index) => {
 
             const citationHTML =
@@ -143,10 +147,12 @@ async function loadPublications() {
 
 
         // Populate available years
+
         populateYearFilter();
 
 
         // Display all publications
+
         applyFilters();
 
 
@@ -207,10 +213,6 @@ function extractYear(date) {
 
 /* =========================================
    DETERMINE PUBLICATION CATEGORY
-
-   The API does not supply a separate
-   category field, so categories are
-   inferred from citation information.
 ========================================= */
 
 function determineCategory(text, html) {
@@ -221,6 +223,7 @@ function determineCategory(text, html) {
 
 
     // Theses and dissertations
+
     if (
         /\b(thesis|dissertation|doctoral thesis|master'?s thesis|ph\.?d\.?\s+thesis)\b/i.test(citation)
     ) {
@@ -231,6 +234,7 @@ function determineCategory(text, html) {
 
 
     // Patents
+
     if (
         /\b(patent|patent application|international patent)\b/i.test(citation) ||
         /\b(wo|us|ca|ep)\s?\d{4,}/i.test(citation)
@@ -242,6 +246,7 @@ function determineCategory(text, html) {
 
 
     // Journal articles
+
     if (
         /\bdoi\b/i.test(citation) ||
         /doi\.org/i.test(citationHTML) ||
@@ -255,6 +260,7 @@ function determineCategory(text, html) {
 
 
     // Other publications
+
     return "Other publications";
 
 }
@@ -276,10 +282,12 @@ function populateYearFilter() {
 
 
     // Sort newest to oldest
+
     years.sort((a, b) => Number(b) - Number(a));
 
 
     // Keep the All years option
+
     yearFilter.innerHTML =
         '<option value="all">All years</option>';
 
@@ -319,18 +327,21 @@ function applyFilters() {
 
 
         // Search filter
+
         const matchesSearch =
             !searchTerm ||
             publication.searchText.includes(searchTerm);
 
 
         // Year filter
+
         const matchesYear =
             selectedYear === "all" ||
             publication.year === selectedYear;
 
 
         // Category filter
+
         const matchesCategory =
             selectedCategory === "all" ||
             publication.category === selectedCategory;
@@ -360,11 +371,13 @@ function renderPublications() {
 
 
     // Update result count
+
     status.textContent =
         `Showing ${filteredPublications.length} of ${allPublications.length} publications.`;
 
 
     // Show no results message
+
     if (filteredPublications.length === 0) {
 
         noResults.hidden = false;
@@ -378,10 +391,11 @@ function renderPublications() {
 
 
     // Build publication list
+
     const fragment = document.createDocumentFragment();
 
 
-    filteredPublications.forEach(publication => {
+    filteredPublications.forEach((publication, index) => {
 
         const item = document.createElement("article");
 
@@ -389,6 +403,7 @@ function renderPublications() {
 
 
         // Citation
+
         const citation = document.createElement("div");
 
         citation.className = "publication-citation";
@@ -398,6 +413,7 @@ function renderPublications() {
 
 
         // Year
+
         const date = document.createElement("div");
 
         date.className = "publication-date";
@@ -405,10 +421,26 @@ function renderPublications() {
         date.textContent = publication.year;
 
 
-        // Assemble
+        // Assemble publication
+
         item.appendChild(citation);
 
         item.appendChild(date);
+
+
+        // Add divider after every publication
+        // except the final publication
+
+        if (index < filteredPublications.length - 1) {
+
+            const divider = document.createElement("div");
+
+            divider.className = "publication-divider";
+
+            item.appendChild(divider);
+
+        }
+
 
         fragment.appendChild(item);
 
@@ -478,6 +510,7 @@ function sanitizeCitation(html) {
 
 
             // Capture original link before cleaning attributes
+
             const href =
                 node.tagName === "A"
                     ? node.getAttribute("href")
@@ -485,6 +518,7 @@ function sanitizeCitation(html) {
 
 
             // Remove all original attributes
+
             Array.from(node.attributes).forEach(attribute => {
 
                 node.removeAttribute(attribute.name);
@@ -493,6 +527,7 @@ function sanitizeCitation(html) {
 
 
             // Restore valid links
+
             if (node.tagName === "A" && href) {
 
                 try {
@@ -581,6 +616,7 @@ function clearFilters() {
 ========================================= */
 
 // Search as the user types
+
 searchInput.addEventListener(
     "input",
     applyFilters
@@ -588,6 +624,7 @@ searchInput.addEventListener(
 
 
 // Year filter
+
 yearFilter.addEventListener(
     "change",
     applyFilters
@@ -595,6 +632,7 @@ yearFilter.addEventListener(
 
 
 // Category filter
+
 categoryFilter.addEventListener(
     "change",
     applyFilters
@@ -602,6 +640,7 @@ categoryFilter.addEventListener(
 
 
 // Clear filters
+
 clearButton.addEventListener(
     "click",
     clearFilters
@@ -613,3 +652,4 @@ clearButton.addEventListener(
 ========================================= */
 
 loadPublications();
+```
