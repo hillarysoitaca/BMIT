@@ -3,24 +3,167 @@
 
 /* =========================================
    VESPERS PUBLICATIONS
-   Montserrat Body + Encode Sans Compressed Headings
+   CLS Typography
 ========================================= */
 
 * {
     box-sizing: border-box;
 }
 
-/* Base typography */
 body {
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 400;
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
     color: #333333;
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.6;
 }
 
-/* Headings */
+/* =========================================
+   MAIN CONTAINER
+========================================= */
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 24px;
+}
+
+/* =========================================
+   HEADINGS
+   Encode Sans Compressed
+========================================= */
+
 h1, h2, h3, h4, h5, h6 {
     font-family: 'Encode Sans Compressed', sans-serif;
     font-weight: 900;
+}
+
+.page-header h1 {
+    margin: 0 0 10px;
+    font-size: 32px;
+    line-height: 1.2;
+}
+
+.page-header p {
+    margin: 0 0 28px;
+    color: #555555;
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+}
+
+/* =========================================
+   FILTER SECTION
+========================================= */
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 18px;
+
+    margin-bottom: 20px;
+    padding: 20px;
+
+    background: #f7f7f7;
+    border-radius: 4px;
+
+    font-family: 'Montserrat', sans-serif;
+}
+
+.search-wrapper {
+    display: flex;
+    flex: 1 1 280px;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.filter-wrapper {
+    display: flex;
+    flex: 0 1 170px;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.filters label {
+    color: #333333;
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Search and dropdown fields */
+.filters input,
+.filters select {
+    width: 100%;
+    min-height: 42px;
+    padding: 9px 12px;
+
+    background: #ffffff;
+    border: 1px solid #cccccc;
+    border-radius: 3px;
+
+    color: #333333;
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.filters input:focus,
+.filters select:focus {
+    outline: none;
+    border-color: #005eb8;
+    box-shadow: 0 0 0 2px rgba(0, 94, 184, 0.12);
+}
+
+/* Clear filters button */
+#clearFilters {
+    min-height: 42px;
+    padding: 9px 18px;
+
+    background: #005eb8;
+    border: 1px solid #005eb8;
+    border-radius: 3px;
+
+    color: #ffffff;
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+#clearFilters:hover {
+    background: #512d6d;
+    border-color: #512d6d;
+}
+
+/* =========================================
+   RESULTS INFORMATION
+========================================= */
+
+.results-info {
+    margin: 15px 0;
+
+    color: #666666;
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+}
+
+#status {
+    font-family: 'Montserrat', sans-serif;
 }
 
 /* =========================================
@@ -46,6 +189,7 @@ h1, h2, h3, h4, h5, h6 {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 110px;
     gap: 20px;
+    align-items: start;
 
     padding: 20px 0;
 
@@ -73,12 +217,10 @@ h1, h2, h3, h4, h5, h6 {
     font-weight: 400 !important;
 
     line-height: 1.6;
-
     text-align: left;
     overflow-wrap: anywhere;
 }
 
-/* Publication title paragraphs */
 .publication-title p {
     margin-top: 0;
     margin-bottom: 0;
@@ -121,7 +263,6 @@ h1, h2, h3, h4, h5, h6 {
     text-decoration: none;
 }
 
-/* Link hover */
 .publication-title a:hover {
     color: var(--cls-purple, #512d6d);
     text-decoration: underline;
@@ -142,7 +283,6 @@ h1, h2, h3, h4, h5, h6 {
     font-weight: 500 !important;
 
     line-height: 1.6;
-
     padding-top: 3px;
 }
 
@@ -158,15 +298,74 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* =========================================
+   NO RESULTS
+========================================= */
+
+.no-results {
+    padding: 25px 0;
+
+    color: #666666;
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.no-results[hidden] {
+    display: none;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+    margin-top: 35px;
+    padding: 20px 0;
+
+    border-top: 1px solid #d9d9d9;
+
+    color: #666666;
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+/* =========================================
    MOBILE RESPONSIVE
 ========================================= */
 
-@media (max-width: 550px) {
+@media (max-width: 650px) {
+
+    .container {
+        padding: 20px 16px;
+    }
+
+    .page-header h1 {
+        font-size: 27px;
+    }
+
+    .filters {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+        padding: 15px;
+    }
+
+    .search-wrapper,
+    .filter-wrapper {
+        flex: 1 1 auto;
+        width: 100%;
+    }
+
+    #clearFilters {
+        width: 100%;
+    }
 
     .publication-row {
         grid-template-columns: 1fr;
         gap: 5px;
-
         padding: 15px 0;
     }
 
