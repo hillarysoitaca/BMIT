@@ -1,32 +1,49 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>VESPERS Publications | Canadian Light Source</title>
+    <title>VESPERS Publications</title>
 
-    <!-- CSS stylesheet -->
     <link rel="stylesheet" href="style.css">
+
+    <!-- Montserrat font -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Oswald heading font -->
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
 
 </head>
 
 <body>
 
-    <main>
+    <div class="publications-wrapper">
 
-        <h2>VESPERS Publications</h2>
+        <header class="publications-header">
 
-        <div id="publications" class="publications">
+            <h1>Publications</h1>
+
+            <p>
+                Explore research publications associated with the VESPERS beamline.
+            </p>
+
+        </header>
+
+        <div id="status" class="status">
             Loading publications...
         </div>
 
-    </main>
+        <div id="publications" class="publications-list"></div>
 
-    <!-- Original publication loading JavaScript -->
+    </div>
+
     <script src="app.js"></script>
 
 </body>
+
 </html>
+```
