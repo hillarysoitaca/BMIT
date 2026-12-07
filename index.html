@@ -1,27 +1,25 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>VESPERS Publications</title>
+    <meta name="description" content="Research publications associated with the VESPERS beamline at Canadian Light Source.">
 
-    <link rel="stylesheet" href="style.css">
+    <title>VESPERS Publications | Canadian Light Source</title>
 
-    <!-- Montserrat font -->
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
 
-    <!-- Oswald heading font -->
-    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
-
+    <script src="./app.js" defer></script>
 </head>
 
 <body>
 
-    <div class="publications-wrapper">
+    <main class="publications-wrapper">
 
+        <!-- Page Header -->
         <header class="publications-header">
 
             <h1>Publications</h1>
@@ -32,16 +30,21 @@
 
         </header>
 
+        <!-- Loading / Error Status -->
         <div id="status" class="status">
             Loading publications...
         </div>
 
-        <div id="publications" class="publications-list"></div>
+        <!-- Publications -->
+        <section
+            id="publications"
+            class="publications-list"
+            aria-live="polite"
+        ></section>
 
-    </div>
-
-    <script src="app.js"></script>
+    </main>
 
 </body>
 
 </html>
+```
