@@ -239,17 +239,15 @@ body {
 
 .publication-item {
     display: flex;
-
     justify-content: space-between;
     align-items: flex-start;
-
     gap: 25px;
+    padding: 22px 0;
+    border-bottom: 1px solid #d9d9d9;
+}
 
-    width: 100%;
-
-    padding: 18px 0;
-
-    border-bottom: 1px solid #e5e5e5;
+.publication-item:last-child {
+    border-bottom: none;
 }
 
 /* Citation */
