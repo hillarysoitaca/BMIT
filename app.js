@@ -1,29 +1,35 @@
 /* =========================================
    VESPERS PUBLICATIONS
-   Canadian Light Source
+   CANADIAN LIGHT SOURCE
 ========================================= */
 
-// Cloudflare Worker URL
+// Cloudflare Worker API
 const API_URL =
     "https://cls-publications-proxy.hillarysoitta.workers.dev/";
 
-// HTML elements
+// HTML Elements
 const status = document.getElementById("status");
-const container = document.getElementById("publications");
 
-// =========================================
-// LOAD PUBLICATIONS
-// =========================================
+const publicationsContainer =
+    document.getElementById("publications");
+
+
+/* =========================================
+   LOAD PUBLICATIONS
+========================================= */
 
 async function loadPublications() {
 
-    status.textContent = "Loading publications...";
-    status.className = "status";
-
-    container.innerHTML = "";
-
     try {
 
+        status.textContent = "Loading publications...";
+
+        status.className = "status";
+
+        publicationsContainer.innerHTML = "";
+
+
+        // Fetch publications from API
         const response = await fetch(API_URL, {
             method: "GET",
             headers: {
@@ -31,44 +37,32 @@ async function loadPublications() {
             }
         });
 
+
+        // Check API response
         if (!response.ok) {
-            throw new Error(
-                `HTTP error: ${response.status}`
-            );
-        }
-
-        const data = await response.json();
-
-        // Handle common API response structures
-        let publications = [];
-
-        if (Array.isArray(data)) {
-
-            publications = data;
-
-        } else if (Array.isArray(data.results)) {
-
-            publications = data.results;
-
-        } else if (Array.isArray(data.publications)) {
-
-            publications = data.publications;
-
-        } else if (Array.isArray(data.data)) {
-
-            publications = data.data;
-
-        } else {
 
             throw new Error(
-                "Unexpected publications API response format."
+                "HTTP error: " + response.status
             );
 
         }
 
-        // Clear loading message
-        status.textContent = "";
 
+        // Convert response to JSON
+        const publications = await response.json();
+
+
+        // Verify response format
+        if (!Array.isArray(publications)) {
+
+            throw new Error(
+                "Unexpected API response format."
+            );
+
+        }
+
+
+        // Check for empty results
         if (publications.length === 0) {
 
             status.textContent =
@@ -78,23 +72,27 @@ async function loadPublications() {
 
         }
 
-        // Display number of publications
+
+        // Clear status and show count
         status.textContent =
             `${publications.length} publications loaded.`;
 
-        // Render publications
+
+        // Display publications
         publications.forEach(publication => {
 
             renderPublication(publication);
 
         });
 
+
     } catch (error) {
 
         console.error(
-            "Error loading VESPERS publications:",
+            "VESPERS Publications Error:",
             error
         );
+
 
         status.textContent =
             "Unable to load publications. Please try again later.";
@@ -105,18 +103,73 @@ async function loadPublications() {
 
 }
 
-// =========================================
-// SANITIZE CITATION HTML
-// =========================================
+
+/* =========================================
+   RENDER PUBLICATION
+========================================= */
+
+function renderPublication(publication) {
+
+    // Publication container
+    const item = document.createElement("div");
+
+    item.className = "publication-item";
+
+
+    // Citation
+    const citation = document.createElement("div");
+
+    citation.className = "publication-citation";
+
+
+    // Get citation from API
+    citation.innerHTML =
+        sanitizeCitation(publication.cite || "");
+
+
+    // Publication date
+    const date = document.createElement("div");
+
+    date.className = "publication-date";
+
+
+    // Extract publication year
+    const rawDate = String(
+        publication.date || ""
+    );
+
+    const yearMatch = rawDate.match(/\d{4}/);
+
+    date.textContent = yearMatch
+        ? yearMatch[0]
+        : "";
+
+
+    // Append elements
+    item.appendChild(citation);
+
+    item.appendChild(date);
+
+
+    // Add to page
+    publicationsContainer.appendChild(item);
+
+}
+
+
+/* =========================================
+   SANITIZE CITATION HTML
+========================================= */
 
 function sanitizeCitation(html) {
 
     const parser = new DOMParser();
 
     const doc = parser.parseFromString(
-        html || "",
+        html,
         "text/html"
     );
+
 
     const allowedTags = [
         "A",
@@ -129,104 +182,91 @@ function sanitizeCitation(html) {
         "SPAN"
     ];
 
-    function cleanNode(node) {
 
-        const children = Array.from(node.childNodes);
+    function cleanNode(parent) {
 
-        children.forEach(child => {
+        Array.from(parent.childNodes).forEach(node => {
 
-            if (child.nodeType === Node.TEXT_NODE) {
+            // Keep normal text
+            if (node.nodeType === Node.TEXT_NODE) {
                 return;
             }
 
-            if (child.nodeType !== Node.ELEMENT_NODE) {
 
-                child.remove();
+            // Remove unsupported node types
+            if (node.nodeType !== Node.ELEMENT_NODE) {
+
+                node.remove();
+
                 return;
 
             }
 
-            if (!allowedTags.includes(child.tagName)) {
 
-                // Preserve text inside unsupported elements
-                const text = document.createTextNode(
-                    child.textContent || ""
+            // Remove unsupported HTML elements
+            if (!allowedTags.includes(node.tagName)) {
+
+                node.replaceWith(
+                    document.createTextNode(
+                        node.textContent || ""
+                    )
                 );
 
-                child.replaceWith(text);
-
                 return;
 
             }
 
-            // Remove all attributes except safe link attributes
-            const attributes = Array.from(
-                child.attributes
-            );
 
-            attributes.forEach(attribute => {
+            // Save original link
+            const href = node.tagName === "A"
+                ? node.getAttribute("href")
+                : null;
 
-                child.removeAttribute(attribute.name);
+
+            // Remove original attributes
+            Array.from(node.attributes).forEach(attribute => {
+
+                node.removeAttribute(attribute.name);
 
             });
 
-            // Handle links safely
-            if (child.tagName === "A") {
 
-                const originalHref =
-                    node === doc.body
-                        ? null
-                        : null;
+            // Restore safe links
+            if (node.tagName === "A" && href) {
 
-                // URLs will be handled below
-                const href = child.getAttribute("href");
+                try {
 
-                if (href) {
+                    const url = new URL(
+                        href,
+                        "https://user.lightsource.ca"
+                    );
 
-                    try {
 
-                        const url = new URL(
-                            href,
-                            "https://user.lightsource.ca"
+                    if (
+                        url.protocol === "https:" ||
+                        url.protocol === "http:"
+                    ) {
+
+                        node.setAttribute(
+                            "href",
+                            url.href
                         );
 
-                        if (
-                            url.protocol === "https:" ||
-                            url.protocol === "http:"
-                        ) {
+                        node.setAttribute(
+                            "target",
+                            "_blank"
+                        );
 
-                            child.setAttribute(
-                                "href",
-                                url.href
-                            );
+                        node.setAttribute(
+                            "rel",
+                            "noopener noreferrer"
+                        );
 
-                            child.setAttribute(
-                                "target",
-                                "_blank"
-                            );
+                    } else {
 
-                            child.setAttribute(
-                                "rel",
-                                "noopener noreferrer"
-                            );
-
-                        } else {
-
-                            child.replaceWith(
-                                document.createTextNode(
-                                    child.textContent
-                                )
-                            );
-
-                            return;
-
-                        }
-
-                    } catch (error) {
-
-                        child.replaceWith(
+                        node.replaceWith(
                             document.createTextNode(
-                                child.textContent
+                                node.textContent
                             )
                         );
 
@@ -234,15 +274,28 @@ function sanitizeCitation(html) {
 
                     }
 
+                } catch (error) {
+
+                    node.replaceWith(
+                        document.createTextNode(
+                            node.textContent
+                        )
+                    );
+
+                    return;
+
                 }
 
             }
 
-            cleanNode(child);
+
+            // Continue cleaning nested elements
+            cleanNode(node);
 
         });
 
     }
+
 
     cleanNode(doc.body);
 
@@ -250,103 +303,9 @@ function sanitizeCitation(html) {
 
 }
 
-// =========================================
-// RENDER PUBLICATION
-// =========================================
 
-function renderPublication(publication) {
+/* =========================================
+   INITIALIZE WEBSITE
+========================================= */
 
-    const item = document.createElement("div");
-
-    item.className = "publication-item";
-
-    // Citation field
-    const citation = document.createElement("div");
-
-    citation.className = "publication-citation";
-
-    const citationText =
-        publication.cite ||
-        publication.citation ||
-        publication.title ||
-        "";
-
-    citation.innerHTML = sanitizeCitation(
-        citationText
-    );
-
-    // Date field
-    const date = document.createElement("div");
-
-    date.className = "publication-date";
-
-    const publicationDate =
-        publication.date ||
-        publication.year ||
-        "";
-
-    date.textContent = formatPublicationDate(
-        publicationDate
-    );
-
-    // Append citation and date
-    item.appendChild(citation);
-    item.appendChild(date);
-
-    // Append to publication list
-    container.appendChild(item);
-
-}
-
-// =========================================
-// FORMAT PUBLICATION DATE
-// =========================================
-
-function formatPublicationDate(value) {
-
-    if (!value) {
-        return "";
-    }
-
-    const dateString = String(value).trim();
-
-    // Preserve year-only values
-    if (/^\d{4}$/.test(dateString)) {
-        return dateString;
-    }
-
-    // Handle dates like 2026-05-10
-    const match = dateString.match(
-        /^(\d{4})-(\d{2})-(\d{2})/
-    );
-
-    if (match) {
-
-        return match[1];
-
-    }
-
-    // Handle dates like 10/05/2026
-    const slashMatch = dateString.match(
-        /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/
-    );
-
-    if (slashMatch) {
-
-        return slashMatch[3];
-
-    }
-
-    // Fallback
-    return dateString;
-
-}
-
-// =========================================
-// INITIALIZE
-// =========================================
-
-document.addEventListener(
-    "DOMContentLoaded",
-    loadPublications
-);
+loadPublications();
