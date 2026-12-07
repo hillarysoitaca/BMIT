@@ -1,17 +1,53 @@
 /* =========================================
    VESPERS PUBLICATIONS
    CANADIAN LIGHT SOURCE
+
+   Features:
+   - Live publication search
+   - Year filter
+   - Category filter
+   - Clear filters
+   - Dynamic publication count
+   - Automatic year detection
 ========================================= */
 
-// Cloudflare Worker API
+
+/* =========================================
+   API CONFIGURATION
+========================================= */
+
 const API_URL =
     "https://cls-publications-proxy.hillarysoitta.workers.dev/";
 
-// HTML Elements
+
+/* =========================================
+   HTML ELEMENTS
+========================================= */
+
+const searchInput = document.getElementById("search");
+
+const yearFilter = document.getElementById("yearFilter");
+
+const categoryFilter = document.getElementById("categoryFilter");
+
+const clearButton = document.getElementById("clearFilters");
+
 const status = document.getElementById("status");
 
 const publicationsContainer =
     document.getElementById("publications");
+
+const noResults =
+    document.getElementById("noResults");
+
+
+/* =========================================
+   PUBLICATION DATA
+========================================= */
+
+let allPublications = [];
+
+let filteredPublications = [];
 
 
 /* =========================================
@@ -28,8 +64,9 @@ async function loadPublications() {
 
         publicationsContainer.innerHTML = "";
 
+        noResults.hidden = true;
 
-        // Fetch publications from API
+
         const response = await fetch(API_URL, {
             method: "GET",
             headers: {
@@ -38,52 +75,79 @@ async function loadPublications() {
         });
 
 
-        // Check API response
         if (!response.ok) {
 
             throw new Error(
-                "HTTP error: " + response.status
+                `API request failed: ${response.status}`
             );
 
         }
 
 
-        // Convert response to JSON
-        const publications = await response.json();
+        const data = await response.json();
 
 
-        // Verify response format
-        if (!Array.isArray(publications)) {
+        // API must return a top-level array
+        if (!Array.isArray(data)) {
 
             throw new Error(
-                "Unexpected API response format."
+                "Unexpected API response. Expected a JSON array."
             );
 
         }
 
 
-        // Check for empty results
-        if (publications.length === 0) {
+        // Store original publication records
+        allPublications = data.map((publication, index) => {
 
-            status.textContent =
-                "No publications are currently available.";
+            const citationHTML =
+                publication.cite || "";
 
-            return;
+            const citationText =
+                getPlainText(citationHTML);
 
-        }
+            const date =
+                String(publication.date || "");
+
+            const year =
+                extractYear(date);
+
+            const category =
+                determineCategory(citationText, citationHTML);
 
 
-        // Clear status and show count
-        status.textContent =
-            `${publications.length} publications loaded.`;
+            return {
 
+                id: index,
 
-        // Display publications
-        publications.forEach(publication => {
+                citationHTML: citationHTML,
 
-            renderPublication(publication);
+                citationText: citationText,
+
+                date: date,
+
+                year: year,
+
+                category: category,
+
+                searchText: [
+                    citationText,
+                    date,
+                    year,
+                    category
+                ].join(" ").toLowerCase()
+
+            };
 
         });
+
+
+        // Populate available years
+        populateYearFilter();
+
+
+        // Display all publications
+        applyFilters();
 
 
     } catch (error) {
@@ -105,54 +169,253 @@ async function loadPublications() {
 
 
 /* =========================================
-   RENDER PUBLICATION
+   EXTRACT PLAIN TEXT FROM CITATION
 ========================================= */
 
-function renderPublication(publication) {
+function getPlainText(html) {
 
-    // Publication container
-    const item = document.createElement("div");
+    const parser = new DOMParser();
 
-    item.className = "publication-item";
-
-
-    // Citation
-    const citation = document.createElement("div");
-
-    citation.className = "publication-citation";
-
-
-    // Get citation from API
-    citation.innerHTML =
-        sanitizeCitation(publication.cite || "");
-
-
-    // Publication date
-    const date = document.createElement("div");
-
-    date.className = "publication-date";
-
-
-    // Extract publication year
-    const rawDate = String(
-        publication.date || ""
+    const documentData = parser.parseFromString(
+        html,
+        "text/html"
     );
 
-    const yearMatch = rawDate.match(/\d{4}/);
+    return documentData.body.textContent
+        .replace(/\s+/g, " ")
+        .trim();
 
-    date.textContent = yearMatch
-        ? yearMatch[0]
-        : "";
-
-
-    // Append elements
-    item.appendChild(citation);
-
-    item.appendChild(date);
+}
 
 
-    // Add to page
-    publicationsContainer.appendChild(item);
+/* =========================================
+   EXTRACT PUBLICATION YEAR
+========================================= */
+
+function extractYear(date) {
+
+    if (!date) {
+        return "";
+    }
+
+    const match = String(date).match(/\b(19|20)\d{2}\b/);
+
+    return match ? match[0] : "";
+
+}
+
+
+/* =========================================
+   DETERMINE PUBLICATION CATEGORY
+
+   The API does not supply a separate
+   category field, so categories are
+   inferred from citation information.
+========================================= */
+
+function determineCategory(text, html) {
+
+    const citation = String(text || "").toLowerCase();
+
+    const citationHTML = String(html || "").toLowerCase();
+
+
+    // Theses and dissertations
+    if (
+        /\b(thesis|dissertation|doctoral thesis|master'?s thesis|ph\.?d\.?\s+thesis)\b/i.test(citation)
+    ) {
+
+        return "Theses";
+
+    }
+
+
+    // Patents
+    if (
+        /\b(patent|patent application|international patent)\b/i.test(citation) ||
+        /\b(wo|us|ca|ep)\s?\d{4,}/i.test(citation)
+    ) {
+
+        return "Patents";
+
+    }
+
+
+    // Journal articles
+    if (
+        /\bdoi\b/i.test(citation) ||
+        /doi\.org/i.test(citationHTML) ||
+        /\b(vol\.?|volume)\s*\d+/i.test(citation) ||
+        /\b(journal|journal of|phys\.|physical review|appl\.|applied physics|scientific reports|nature|science)\b/i.test(citation)
+    ) {
+
+        return "Journal articles";
+
+    }
+
+
+    // Other publications
+    return "Other publications";
+
+}
+
+
+/* =========================================
+   POPULATE YEAR FILTER
+========================================= */
+
+function populateYearFilter() {
+
+    const years = [
+        ...new Set(
+            allPublications
+                .map(publication => publication.year)
+                .filter(Boolean)
+        )
+    ];
+
+
+    // Sort newest to oldest
+    years.sort((a, b) => Number(b) - Number(a));
+
+
+    // Keep the All years option
+    yearFilter.innerHTML =
+        '<option value="all">All years</option>';
+
+
+    years.forEach(year => {
+
+        const option = document.createElement("option");
+
+        option.value = year;
+
+        option.textContent = year;
+
+        yearFilter.appendChild(option);
+
+    });
+
+}
+
+
+/* =========================================
+   APPLY SEARCH AND FILTERS
+========================================= */
+
+function applyFilters() {
+
+    const searchTerm =
+        searchInput.value.trim().toLowerCase();
+
+    const selectedYear =
+        yearFilter.value;
+
+    const selectedCategory =
+        categoryFilter.value;
+
+
+    filteredPublications = allPublications.filter(publication => {
+
+
+        // Search filter
+        const matchesSearch =
+            !searchTerm ||
+            publication.searchText.includes(searchTerm);
+
+
+        // Year filter
+        const matchesYear =
+            selectedYear === "all" ||
+            publication.year === selectedYear;
+
+
+        // Category filter
+        const matchesCategory =
+            selectedCategory === "all" ||
+            publication.category === selectedCategory;
+
+
+        return (
+            matchesSearch &&
+            matchesYear &&
+            matchesCategory
+        );
+
+    });
+
+
+    renderPublications();
+
+}
+
+
+/* =========================================
+   DISPLAY PUBLICATIONS
+========================================= */
+
+function renderPublications() {
+
+    publicationsContainer.innerHTML = "";
+
+
+    // Update result count
+    status.textContent =
+        `Showing ${filteredPublications.length} of ${allPublications.length} publications.`;
+
+
+    // Show no results message
+    if (filteredPublications.length === 0) {
+
+        noResults.hidden = false;
+
+        return;
+
+    }
+
+
+    noResults.hidden = true;
+
+
+    // Build publication list
+    const fragment = document.createDocumentFragment();
+
+
+    filteredPublications.forEach(publication => {
+
+        const item = document.createElement("article");
+
+        item.className = "publication-item";
+
+
+        // Citation
+        const citation = document.createElement("div");
+
+        citation.className = "publication-citation";
+
+        citation.innerHTML =
+            sanitizeCitation(publication.citationHTML);
+
+
+        // Year
+        const date = document.createElement("div");
+
+        date.className = "publication-date";
+
+        date.textContent = publication.year;
+
+
+        // Assemble
+        item.appendChild(citation);
+
+        item.appendChild(date);
+
+        fragment.appendChild(item);
+
+    });
+
+
+    publicationsContainer.appendChild(fragment);
 
 }
 
@@ -166,7 +429,7 @@ function sanitizeCitation(html) {
     const parser = new DOMParser();
 
     const doc = parser.parseFromString(
-        html,
+        html || "",
         "text/html"
     );
 
@@ -187,13 +450,11 @@ function sanitizeCitation(html) {
 
         Array.from(parent.childNodes).forEach(node => {
 
-            // Keep normal text
             if (node.nodeType === Node.TEXT_NODE) {
                 return;
             }
 
 
-            // Remove unsupported node types
             if (node.nodeType !== Node.ELEMENT_NODE) {
 
                 node.remove();
@@ -203,7 +464,6 @@ function sanitizeCitation(html) {
             }
 
 
-            // Remove unsupported HTML elements
             if (!allowedTags.includes(node.tagName)) {
 
                 node.replaceWith(
@@ -217,13 +477,14 @@ function sanitizeCitation(html) {
             }
 
 
-            // Save original link
-            const href = node.tagName === "A"
-                ? node.getAttribute("href")
-                : null;
+            // Capture original link before cleaning attributes
+            const href =
+                node.tagName === "A"
+                    ? node.getAttribute("href")
+                    : null;
 
 
-            // Remove original attributes
+            // Remove all original attributes
             Array.from(node.attributes).forEach(attribute => {
 
                 node.removeAttribute(attribute.name);
@@ -231,7 +492,7 @@ function sanitizeCitation(html) {
             });
 
 
-            // Restore safe links
+            // Restore valid links
             if (node.tagName === "A" && href) {
 
                 try {
@@ -247,15 +508,9 @@ function sanitizeCitation(html) {
                         url.protocol === "http:"
                     ) {
 
-                        node.setAttribute(
-                            "href",
-                            url.href
-                        );
+                        node.setAttribute("href", url.href);
 
-                        node.setAttribute(
-                            "target",
-                            "_blank"
-                        );
+                        node.setAttribute("target", "_blank");
 
                         node.setAttribute(
                             "rel",
@@ -289,7 +544,6 @@ function sanitizeCitation(html) {
             }
 
 
-            // Continue cleaning nested elements
             cleanNode(node);
 
         });
@@ -302,6 +556,56 @@ function sanitizeCitation(html) {
     return doc.body.innerHTML;
 
 }
+
+
+/* =========================================
+   CLEAR ALL FILTERS
+========================================= */
+
+function clearFilters() {
+
+    searchInput.value = "";
+
+    yearFilter.value = "all";
+
+    categoryFilter.value = "all";
+
+
+    applyFilters();
+
+}
+
+
+/* =========================================
+   EVENT LISTENERS
+========================================= */
+
+// Search as the user types
+searchInput.addEventListener(
+    "input",
+    applyFilters
+);
+
+
+// Year filter
+yearFilter.addEventListener(
+    "change",
+    applyFilters
+);
+
+
+// Category filter
+categoryFilter.addEventListener(
+    "change",
+    applyFilters
+);
+
+
+// Clear filters
+clearButton.addEventListener(
+    "click",
+    clearFilters
+);
 
 
 /* =========================================
