@@ -1,4 +1,4 @@
-```javascript
+
 /* =========================================
    VESPERS PUBLICATIONS
    CANADIAN LIGHT SOURCE
@@ -652,4 +652,4 @@ clearButton.addEventListener(
 ========================================= */
 
 loadPublications();
-```
+
