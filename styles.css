@@ -197,26 +197,17 @@ body {
     width: 100%;
 }
 
+/* Individual publication */
+
 .publication-item {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: flex-start;
     width: 100%;
     gap: 25px;
     padding: 22px 0;
-    border-bottom: 1px solid #d9d9d9 !important;
-}
-
-/* Keep divider between publications */
-
-.publication-item:not(:last-child) {
-    border-bottom: 1px solid #d9d9d9 !important;
-}
-
-/* No divider after final publication */
-
-.publication-item:last-child {
-    border-bottom: none !important;
+    border: none !important;
 }
 
 /* Citation */
@@ -267,6 +258,20 @@ body {
     font-weight: 600;
     text-align: right;
     white-space: nowrap;
+}
+
+/* =========================================
+   PUBLICATION DIVIDER
+========================================= */
+
+.publication-divider {
+    display: block;
+    flex-basis: 100%;
+    width: 100%;
+    height: 1px;
+    margin-top: 22px;
+    background-color: #d9d9d9;
+    border: none;
 }
 
 /* =========================================
@@ -343,4 +348,9 @@ body {
     .publication-date {
         text-align: left;
     }
+
+    .publication-divider {
+        margin-top: 16px;
+    }
+
 }
