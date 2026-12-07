@@ -1,20 +1,38 @@
-
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
 
 /* =========================================
    VESPERS PUBLICATIONS
-   CLS Typography
+   CLS - Light Theme Inspired by Base44
 ========================================= */
 
 * {
     box-sizing: border-box;
 }
 
+:root {
+    --cls-blue: #005eb8;
+    --cls-purple: #512d6d;
+    --cls-navy: #000c34;
+
+    --accent-cyan: #00aeb8;
+    --accent-cyan-light: #e6f8f9;
+
+    --background: #ffffff;
+    --panel-background: #f5f5f5;
+    --card-background: #ffffff;
+
+    --border-color: #dedede;
+    --text-primary: #333333;
+    --text-secondary: #666666;
+    --text-muted: #888888;
+}
+
 body {
     margin: 0;
     padding: 0;
-    background: #ffffff;
-    color: #333333;
+
+    background: var(--background);
+    color: var(--text-primary);
 
     font-family: 'Montserrat', sans-serif;
     font-size: 16px;
@@ -28,14 +46,13 @@ body {
 
 .container {
     width: 100%;
-    max-width: 1200px;
+    max-width: 1600px;
     margin: 0 auto;
     padding: 30px 24px;
 }
 
 /* =========================================
    HEADINGS
-   Encode Sans Compressed
 ========================================= */
 
 h1, h2, h3, h4, h5, h6 {
@@ -45,13 +62,17 @@ h1, h2, h3, h4, h5, h6 {
 
 .page-header h1 {
     margin: 0 0 10px;
+
+    color: var(--cls-navy);
+
     font-size: 32px;
     line-height: 1.2;
 }
 
 .page-header p {
     margin: 0 0 28px;
-    color: #555555;
+
+    color: var(--text-secondary);
 
     font-family: 'Montserrat', sans-serif;
     font-size: 15px;
@@ -59,7 +80,8 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* =========================================
-   FILTER SECTION
+   FILTER PANEL
+   Light Grey Background
 ========================================= */
 
 .filters {
@@ -68,84 +90,118 @@ h1, h2, h3, h4, h5, h6 {
     align-items: flex-end;
     gap: 18px;
 
-    margin-bottom: 20px;
-    padding: 20px;
+    margin-bottom: 28px;
+    padding: 28px;
 
-    background: #f7f7f7;
-    border-radius: 4px;
+    background: var(--panel-background);
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
 
     font-family: 'Montserrat', sans-serif;
 }
+
+/* Search */
 
 .search-wrapper {
     display: flex;
-    flex: 1 1 280px;
+    flex: 1 1 100%;
     flex-direction: column;
     gap: 7px;
 }
+
+/* Type and Year Filters */
 
 .filter-wrapper {
     display: flex;
-    flex: 0 1 170px;
+    flex: 0 1 200px;
     flex-direction: column;
     gap: 7px;
 }
 
+/* Labels */
+
 .filters label {
-    color: #333333;
+    color: var(--text-secondary);
 
     font-family: 'Montserrat', sans-serif;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 600;
+
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
 }
 
-/* Search and dropdown fields */
+/* =========================================
+   SEARCH AND DROPDOWN FIELDS
+========================================= */
+
 .filters input,
 .filters select {
     width: 100%;
-    min-height: 42px;
-    padding: 9px 12px;
+    min-height: 44px;
+    padding: 10px 14px;
 
     background: #ffffff;
-    border: 1px solid #cccccc;
-    border-radius: 3px;
 
-    color: #333333;
+    border: 1px solid #d5d5d5;
+    border-radius: 6px;
+
+    color: var(--text-primary);
 
     font-family: 'Montserrat', sans-serif;
     font-size: 14px;
     font-weight: 400;
+
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.filters input::placeholder {
+    color: #888888;
 }
 
 .filters input:focus,
 .filters select:focus {
     outline: none;
-    border-color: #005eb8;
-    box-shadow: 0 0 0 2px rgba(0, 94, 184, 0.12);
+
+    border-color: var(--accent-cyan);
+
+    box-shadow: 0 0 0 3px rgba(0, 174, 184, 0.12);
 }
 
-/* Clear filters button */
+/* =========================================
+   CLEAR FILTERS BUTTON
+========================================= */
+
 #clearFilters {
-    min-height: 42px;
-    padding: 9px 18px;
+    min-height: 44px;
+    padding: 10px 20px;
 
-    background: #005eb8;
-    border: 1px solid #005eb8;
-    border-radius: 3px;
+    background: transparent;
 
-    color: #ffffff;
+    border: 1px solid #cccccc;
+    border-radius: 30px;
+
+    color: var(--text-secondary);
 
     font-family: 'Montserrat', sans-serif;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 600;
 
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+
     cursor: pointer;
-    transition: background 0.2s ease;
+
+    transition: all 0.2s ease;
 }
 
 #clearFilters:hover {
-    background: #512d6d;
-    border-color: #512d6d;
+    background: var(--accent-cyan-light);
+
+    border-color: var(--accent-cyan);
+
+    color: var(--accent-cyan);
 }
 
 /* =========================================
@@ -153,17 +209,20 @@ h1, h2, h3, h4, h5, h6 {
 ========================================= */
 
 .results-info {
-    margin: 15px 0;
+    margin: 18px 0 24px;
 
-    color: #666666;
+    color: var(--text-secondary);
 
     font-family: 'Montserrat', sans-serif;
     font-size: 13px;
-    font-weight: 400;
+    font-weight: 500;
 }
 
 #status {
+    color: var(--text-secondary);
+
     font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
 }
 
 /* =========================================
@@ -173,51 +232,64 @@ h1, h2, h3, h4, h5, h6 {
 .publications {
     display: flex;
     flex-direction: column;
-    gap: 0;
+    gap: 14px;
+
+    background: transparent;
 
     font-family: 'Montserrat', sans-serif !important;
-    font-size: 19px;
+    font-size: 16px;
     font-weight: 400;
-    color: #333333;
+
+    color: var(--text-primary);
 }
 
 /* =========================================
-   INDIVIDUAL PUBLICATION
+   INDIVIDUAL PUBLICATION CARD
 ========================================= */
 
 .publication-row {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 110px;
-    gap: 20px;
+    grid-template-columns: minmax(0, 1fr) 150px;
+    gap: 24px;
     align-items: start;
 
-    padding: 20px 0;
+    padding: 28px 24px;
 
-    background: #ffffff;
+    background: var(--card-background);
 
-    border: none;
-    border-bottom: 1px solid #d9d9d9;
-    border-radius: 0;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
 
     font-family: 'Montserrat', sans-serif !important;
     font-size: 16px !important;
     font-weight: 400;
-    line-height: 1.6;
+
+    line-height: 1.7;
+
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.publication-row:hover {
+    border-color: #cccccc;
+
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
 }
 
 /* =========================================
-   PUBLICATION TITLE AND CONTENT
+   PUBLICATION TITLE
 ========================================= */
 
 .publication-title {
-    color: #333333;
+    color: var(--text-primary);
 
     font-family: 'Montserrat', sans-serif !important;
     font-size: 16px !important;
     font-weight: 400 !important;
 
-    line-height: 1.6;
+    line-height: 1.7;
     text-align: left;
+
     overflow-wrap: anywhere;
 }
 
@@ -227,44 +299,53 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* Bold publication text */
+
 .publication-title strong,
 .publication-title b {
     font-family: 'Montserrat', sans-serif !important;
     font-weight: 700 !important;
 }
 
-/* Journal names and emphasized text */
+/* Journal names */
+
 .publication-title em,
 .publication-title i {
     font-family: 'Montserrat', sans-serif !important;
     font-style: italic;
     font-weight: 400;
 
-    color: var(--cls-purple, #512d6d);
+    color: var(--cls-purple);
 }
 
 /* Muted publication information */
+
 .publication-title .text-muted {
-    color: #666666;
+    color: var(--text-secondary);
 
     font-family: 'Montserrat', sans-serif !important;
     font-size: 14px !important;
     font-weight: 400 !important;
 }
 
-/* Publication links */
+/* =========================================
+   PUBLICATION LINKS
+========================================= */
+
 .publication-title a {
-    color: var(--cls-blue, #005eb8);
+    color: var(--accent-cyan);
 
     font-family: 'Montserrat', sans-serif !important;
     font-size: inherit;
-    font-weight: 400 !important;
+    font-weight: 500 !important;
 
     text-decoration: none;
+
+    transition: color 0.2s ease;
 }
 
 .publication-title a:hover {
-    color: var(--cls-purple, #512d6d);
+    color: var(--cls-purple);
+
     text-decoration: underline;
 }
 
@@ -276,11 +357,11 @@ h1, h2, h3, h4, h5, h6 {
     text-align: right;
     white-space: nowrap;
 
-    color: #777777;
+    color: var(--accent-cyan);
 
     font-family: 'Montserrat', sans-serif !important;
     font-size: 13px !important;
-    font-weight: 500 !important;
+    font-weight: 600 !important;
 
     line-height: 1.6;
     padding-top: 3px;
@@ -291,10 +372,9 @@ h1, h2, h3, h4, h5, h6 {
 ========================================= */
 
 .publication-row.year-end {
-    border-bottom: 2px solid var(--cls-navy, #000c34);
+    border-bottom: 2px solid var(--cls-navy);
 
     margin-bottom: 0;
-    padding-bottom: 20px;
 }
 
 /* =========================================
@@ -302,9 +382,14 @@ h1, h2, h3, h4, h5, h6 {
 ========================================= */
 
 .no-results {
-    padding: 25px 0;
+    padding: 30px 20px;
 
-    color: #666666;
+    background: #f7f7f7;
+
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+
+    color: var(--text-secondary);
 
     font-family: 'Montserrat', sans-serif;
     font-size: 14px;
@@ -323,9 +408,9 @@ footer {
     margin-top: 35px;
     padding: 20px 0;
 
-    border-top: 1px solid #d9d9d9;
+    border-top: 1px solid var(--border-color);
 
-    color: #666666;
+    color: var(--text-secondary);
 
     font-family: 'Montserrat', sans-serif;
     font-size: 12px;
@@ -349,8 +434,10 @@ footer {
     .filters {
         flex-direction: column;
         align-items: stretch;
+
         gap: 14px;
-        padding: 15px;
+
+        padding: 18px;
     }
 
     .search-wrapper,
@@ -365,18 +452,22 @@ footer {
 
     .publication-row {
         grid-template-columns: 1fr;
-        gap: 5px;
-        padding: 15px 0;
+
+        gap: 8px;
+
+        padding: 20px 18px;
     }
 
     .publication-title {
         font-size: 15px !important;
-        line-height: 1.6;
+        line-height: 1.7;
     }
 
     .publication-date {
         text-align: left;
+
         font-size: 12px !important;
+
         padding-top: 0;
     }
 }
