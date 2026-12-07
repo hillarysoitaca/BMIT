@@ -231,4 +231,285 @@ function populateYearFilter() {
         option.value = year;
         option.textContent = year;
 
-        year
+        yearFilter.appendChild(option);
+
+    });
+
+}
+
+
+/* =========================================
+   APPLY SEARCH AND FILTERS
+========================================= */
+
+function applyFilters() {
+
+    const searchTerm =
+        searchInput.value.trim().toLowerCase();
+
+    const selectedYear = yearFilter.value;
+
+    const selectedCategory = categoryFilter.value;
+
+    filteredPublications = allPublications.filter(publication => {
+
+        const matchesSearch =
+            !searchTerm ||
+            publication.searchText.includes(searchTerm);
+
+        const matchesYear =
+            selectedYear === "all" ||
+            publication.year === selectedYear;
+
+        const matchesCategory =
+            selectedCategory === "all" ||
+            publication.category === selectedCategory;
+
+        return (
+            matchesSearch &&
+            matchesYear &&
+            matchesCategory
+        );
+
+    });
+
+    renderPublications();
+
+}
+
+
+/* =========================================
+   DISPLAY PUBLICATIONS
+========================================= */
+
+function renderPublications() {
+
+    publicationsContainer.innerHTML = "";
+
+    status.textContent =
+        `Showing ${filteredPublications.length} of ${allPublications.length} publications.`;
+
+    if (filteredPublications.length === 0) {
+
+        noResults.hidden = false;
+
+        return;
+
+    }
+
+    noResults.hidden = true;
+
+    const fragment = document.createDocumentFragment();
+
+    filteredPublications.forEach(publication => {
+
+        // Publication wrapper
+
+        const item = document.createElement("article");
+
+        item.className = "publication-item";
+
+
+        // Citation
+
+        const citation = document.createElement("div");
+
+        citation.className = "publication-citation";
+
+        citation.innerHTML =
+            sanitizeCitation(publication.citationHTML);
+
+
+        // Publication year
+
+        const date = document.createElement("div");
+
+        date.className = "publication-date";
+
+        date.textContent = publication.year;
+
+
+        // Add citation and year
+
+        item.appendChild(citation);
+
+        item.appendChild(date);
+
+
+        // Add publication to list
+
+        fragment.appendChild(item);
+
+
+        // Divider OUTSIDE the publication wrapper
+
+        const divider = document.createElement("div");
+
+        divider.className = "publication-divider";
+
+        fragment.appendChild(divider);
+
+    });
+
+    publicationsContainer.appendChild(fragment);
+
+}
+
+
+/* =========================================
+   SANITIZE CITATION HTML
+========================================= */
+
+function sanitizeCitation(html) {
+
+    const parser = new DOMParser();
+
+    const doc = parser.parseFromString(
+        html || "",
+        "text/html"
+    );
+
+    const allowedTags = [
+        "A",
+        "EM",
+        "I",
+        "STRONG",
+        "B",
+        "SUP",
+        "SUB",
+        "SPAN"
+    ];
+
+    function cleanNode(parent) {
+
+        Array.from(parent.childNodes).forEach(node => {
+
+            if (node.nodeType === Node.TEXT_NODE) {
+                return;
+            }
+
+            if (node.nodeType !== Node.ELEMENT_NODE) {
+
+                node.remove();
+
+                return;
+
+            }
+
+            if (!allowedTags.includes(node.tagName)) {
+
+                node.replaceWith(
+                    document.createTextNode(
+                        node.textContent || ""
+                    )
+                );
+
+                return;
+
+            }
+
+            const href =
+                node.tagName === "A"
+                    ? node.getAttribute("href")
+                    : null;
+
+            Array.from(node.attributes).forEach(attribute => {
+                node.removeAttribute(attribute.name);
+            });
+
+            if (node.tagName === "A" && href) {
+
+                try {
+
+                    const url = new URL(
+                        href,
+                        "https://user.lightsource.ca"
+                    );
+
+                    if (
+                        url.protocol === "https:" ||
+                        url.protocol === "http:"
+                    ) {
+
+                        node.setAttribute("href", url.href);
+                        node.setAttribute("target", "_blank");
+
+                        node.setAttribute(
+                            "rel",
+                            "noopener noreferrer"
+                        );
+
+                    } else {
+
+                        node.replaceWith(
+                            document.createTextNode(
+                                node.textContent
+                            )
+                        );
+
+                        return;
+
+                    }
+
+                } catch (error) {
+
+                    node.replaceWith(
+                        document.createTextNode(
+                            node.textContent
+                        )
+                    );
+
+                    return;
+
+                }
+
+            }
+
+            cleanNode(node);
+
+        });
+
+    }
+
+    cleanNode(doc.body);
+
+    return doc.body.innerHTML;
+
+}
+
+
+/* =========================================
+   CLEAR ALL FILTERS
+========================================= */
+
+function clearFilters() {
+
+    searchInput.value = "";
+
+    yearFilter.value = "all";
+
+    categoryFilter.value = "all";
+
+    applyFilters();
+
+}
+
+
+/* =========================================
+   EVENT LISTENERS
+========================================= */
+
+searchInput.addEventListener("input", applyFilters);
+
+yearFilter.addEventListener("change", applyFilters);
+
+categoryFilter.addEventListener("change", applyFilters);
+
+clearButton.addEventListener("click", clearFilters);
+
+
+/* =========================================
+   INITIALIZE WEBSITE
+========================================= */
+
+loadPublications();
