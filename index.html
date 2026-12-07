@@ -2,14 +2,19 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
 
 /* =========================================
-   VESPERS PUBLICATIONS LIST
+   VESPERS PUBLICATIONS
    Montserrat Body + Encode Sans Compressed Headings
 ========================================= */
+
+* {
+    box-sizing: border-box;
+}
 
 /* Base typography */
 body {
     font-family: 'Montserrat', sans-serif;
     font-weight: 400;
+    color: #333333;
 }
 
 /* Headings */
@@ -32,7 +37,6 @@ h1, h2, h3, h4, h5, h6 {
     font-weight: 400;
     color: #333333;
 }
-
 
 /* =========================================
    INDIVIDUAL PUBLICATION
@@ -57,7 +61,6 @@ h1, h2, h3, h4, h5, h6 {
     line-height: 1.6;
 }
 
-
 /* =========================================
    PUBLICATION TITLE AND CONTENT
 ========================================= */
@@ -75,13 +78,11 @@ h1, h2, h3, h4, h5, h6 {
     overflow-wrap: anywhere;
 }
 
-
 /* Publication title paragraphs */
 .publication-title p {
     margin-top: 0;
     margin-bottom: 0;
 }
-
 
 /* Bold publication text */
 .publication-title strong,
@@ -89,7 +90,6 @@ h1, h2, h3, h4, h5, h6 {
     font-family: 'Montserrat', sans-serif !important;
     font-weight: 700 !important;
 }
-
 
 /* Journal names and emphasized text */
 .publication-title em,
@@ -101,7 +101,6 @@ h1, h2, h3, h4, h5, h6 {
     color: var(--cls-purple, #512d6d);
 }
 
-
 /* Muted publication information */
 .publication-title .text-muted {
     color: #666666;
@@ -110,7 +109,6 @@ h1, h2, h3, h4, h5, h6 {
     font-size: 14px !important;
     font-weight: 400 !important;
 }
-
 
 /* Publication links */
 .publication-title a {
@@ -123,13 +121,11 @@ h1, h2, h3, h4, h5, h6 {
     text-decoration: none;
 }
 
-
 /* Link hover */
 .publication-title a:hover {
     color: var(--cls-purple, #512d6d);
     text-decoration: underline;
 }
-
 
 /* =========================================
    PUBLICATION DATE
@@ -150,7 +146,6 @@ h1, h2, h3, h4, h5, h6 {
     padding-top: 3px;
 }
 
-
 /* =========================================
    YEAR DIVIDER
 ========================================= */
@@ -161,7 +156,6 @@ h1, h2, h3, h4, h5, h6 {
     margin-bottom: 0;
     padding-bottom: 20px;
 }
-
 
 /* =========================================
    MOBILE RESPONSIVE
@@ -183,9 +177,7 @@ h1, h2, h3, h4, h5, h6 {
 
     .publication-date {
         text-align: left;
-
         font-size: 12px !important;
-
         padding-top: 0;
     }
 }
