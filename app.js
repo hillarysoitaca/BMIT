@@ -1,6 +1,6 @@
 
 /* =========================================
-   VESPERS PUBLICATIONS
+   BMIT PUBLICATIONS
    CANADIAN LIGHT SOURCE
 
    Features:
@@ -19,7 +19,7 @@
 ========================================= */
 
 const API_URL =
-    "https://cls-publications-proxy.hillarysoitta.workers.dev/";
+    "https://bmit.hillarysoitta.workers.dev/";
 
 
 /* =========================================
